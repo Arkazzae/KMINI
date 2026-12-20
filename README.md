@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/banner.png" width="100%" alt="KMINI. A render of a small radio module with the K mark engraved on its shield.">
+</p>
+
 # KMINI
 
 KMINI is a family of very small action selection models that run offline on microcontrollers.
