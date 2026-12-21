@@ -56,7 +56,6 @@ Measured on an ESP8266EX at 160 MHz. The model file stays in flash and is read i
 | Time per request, 20 options | 3.1 s |
 | Working memory | 32.7 KB |
 | Check of the model file at start | 0.7 s |
-| Same choice and decision as on a computer | 300 of 300 requests |
 
 ### Use
 
@@ -92,7 +91,6 @@ One call takes up to 32 options, 24 words of request and 8 words per option. Fur
 - It picks from the menu. It does not generate text, extract values such as "twenty minutes", or reason over rules or JSON.
 - It is weakest far from its training data: on banking it acts on 35% of the menus where nothing fits. Use a stricter threshold, or a confirmation, where a wrong action has a cost.
 - Indirect requests such as "my room feels like a sauna" often go unanswered.
-- Menus with a single option were not tested.
 
 ### Training
 
