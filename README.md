@@ -31,7 +31,7 @@ The caller acts on the best option when its probability reaches the threshold st
 
 ### Results
 
-The test has 16,114 menus of 2 to 6 options over requests written by people. Half of them hold no right option, so always acting, or never acting, scores 50%.
+The test has 16,114 menus of 2 to 6 options over requests written by people. Half of them hold no right option, so always acting, or never acting, scores 50%. The table gives the mean of three training runs before the 8-bit export.
 
 | Menus | Decisions correct | Acts when nothing fits |
 |---|---|---|
@@ -40,11 +40,11 @@ The test has 16,114 menus of 2 to 6 options over requests written by people. Hal
 | Subjects not seen in training | 89.7% | 11.1% |
 | A domain not seen in training (banking) | 77.3% | 34.9% |
 
-A second half of the test was kept unread until this release. On it the released file decides 87.5% of 16,218 menus correctly.
+A second half of the test, 16,218 menus, was kept unread until this release. On it the three runs in 8 bits decide 87.7% correctly on average, and the released file 87.5%.
 
 With a threshold of 0.78 the model acts on 3% of the menus where nothing fits, and still answers 76% of the requests that have a right option.
 
-On HINT3, real chatbot queries with 20 to 55 options per menu and no part in training, it picks the right option 48% to 54% of the time. That is level with `all-MiniLM-L6-v2`, a sentence embedder ten times its size.
+On HINT3, real chatbot queries with 20 to 55 options per menu and no part in training, it picks the right option 48% to 54% of the time, measured in Python because the C runtime takes at most 32 options. That is level with `all-MiniLM-L6-v2`, a sentence embedder ten times its size.
 
 ### On an ESP8266
 
