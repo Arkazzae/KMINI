@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Install KMINI-1 on an ESP8266 over USB from the browser, then send the board requests.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://huggingface.co https://*.hf.co; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>KMINI-1 · Install on an ESP8266</title>
+  <link rel="icon" href="mark.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="install.js"></script>
+  <script type="module" src="try.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="mark.png" alt="" width="44" height="44">KMINI<span>1</span></a>
+    <nav>
+      <a href="#install">Install</a>
+      <a href="#try">Try it</a>
+      <a href="https://github.com/Arkazzae/KMINI">GitHub ↗</a>
+      <a href="https://huggingface.co/Arkazzae/KMINI-1">Hugging Face ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="art"><img src="banner.jpg" alt="" width="2000" height="666"></div>
+        <div class="intro">
+          <h1>KMINI-1 on an ESP8266</h1>
+          <p>Write the firmware and the weights to your board over USB, then send it requests from this page. The model runs on the board, without a network.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap setup" id="install">
+      <section aria-labelledby="heading" class="steps">
+        <ol class="track">
+          <li aria-current="step">Board</li>
+          <li>Backup</li>
+          <li>Install</li>
+        </ol>
+        <noscript>Turn on JavaScript to use the installer.</noscript>
+        <h2 tabindex="-1" id="heading">Check your board</h2>
+        <p id="description">Connect an ESP8266 with a USB data cable and close any serial monitor that uses it. Selecting the port restarts the board to check it.</p>
+        <p id="note">The check does not write to flash. Installing replaces the program on the board and may delete its data.</p>
+        <div id="progress-box" hidden>
+          <div class="progress-label"><span id="phase" role="status"></span><span id="percent"></span></div>
+          <progress max="1" id="meter" aria-labelledby="phase"></progress>
+        </div>
+        <p id="failure" role="alert" hidden></p>
+        <div id="fallback" hidden>
+          <label for="saved">Select the downloaded backup to check it here</label>
+          <input type="file" id="saved" accept=".bin,application/octet-stream">
+        </div>
+        <label id="confirmation" hidden>
+          <input type="checkbox" id="consent" autocomplete="off">
+          <span>I have saved the checked backup. Replace the program and data in the flash areas listed.</span>
+        </label>
+        <div class="buttons">
+          <button type="button" class="primary" id="next" disabled>Select USB port</button>
+          <a class="primary" id="try-link" href="#try" hidden>Try it on the board</a>
+          <button type="button" class="quiet" id="cancel" hidden>Cancel</button>
+        </div>
+        <a class="guide" href="https://github.com/Arkazzae/KMINI#use">Install with esptool instead ↗</a>
+      </section>
+      <aside class="panel">
+        <h2>What is written</h2>
+        <ul class="parts">
+          <li><div><strong>ESP8266EX</strong><small>4 MiB flash · 26 MHz crystal</small></div><span id="board">Required</span></li>
+          <li><div><strong>Firmware</strong><small>kmini-1-esp8266.bin · 280,960 B</small></div><code>0x000000</code></li>
+          <li><div><strong>Weights</strong><small>kmini1.bin · 2,547,200 B · from Hugging Face</small></div><code>0x100000</code></li>
+        </ul>
+        <p>Use Chrome or Edge on a computer. ESP32 and ESP8285 boards are not supported.</p>
+        <p>The backup stays on your computer. It can hold Wi-Fi passwords, so keep it private.</p>
+        <details>
+          <summary>SHA-256</summary>
+          <div id="sums"></div>
+        </details>
+      </aside>
+    </div>
+
+    <section class="try" id="try" aria-labelledby="try-heading">
+      <div class="wrap">
+        <div class="try-head">
+          <h2 id="try-heading">Try it on the board</h2>
+          <p>Connect a board that runs KMINI-1, then write a request and the options it may choose from.</p>
+        </div>
+        <div class="workspace">
+          <form id="ask" novalidate>
+            <div id="device">
+              <span id="link">Not connected</span>
+              <button type="button" class="secondary" id="connect">Connect</button>
+            </div>
+            <label for="request">Request</label>
+            <input type="text" id="request" value="turn the heating down a bit" autocomplete="off" spellcheck="false">
+            <label for="options">Options, one per line, up to 32</label>
+            <textarea id="options" rows="6" spellcheck="false">Lower the temperature
+Raise the temperature
+Turn on the lights
+Set a timer</textarea>
+            <div class="buttons">
+              <button type="submit" class="primary" id="send" disabled>Send to the board</button>
+            </div>
+            <p id="try-failure" role="alert" hidden></p>
+          </form>
+          <div class="panel answer" aria-live="polite">
+            <div class="answer-head"><h3>Answer</h3><span id="timing"></span></div>
+            <p id="decision">No answer yet</p>
+            <p id="explanation">The board acts on the best option when its probability reaches 0.39.</p>
+            <div id="scores"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <strong>KMINI-1</strong>
+    <a href="https://github.com/Arkazzae/KMINI/releases/tag/kmini-1-v0.1.0">Release ↗</a>
+    <a href="vendor/firmware.txt">Firmware notices</a>
+    <a href="vendor/notices.txt">Installer licences</a>
+  </footer>
+</body>
+</html>
