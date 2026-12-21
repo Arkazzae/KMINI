@@ -1,0 +1,53 @@
+name: Installer page
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/pages.yml"
+      - "web/**"
+      - "firmware/esp8266/notices/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the page with the released firmware
+        run: |
+          npm ci --prefix web --ignore-scripts --no-audit --no-fund
+          python3 -B web/site.py "$RUNNER_TEMP/site"
+      - name: Test the installer with the released files
+        run: |
+          mkdir "$RUNNER_TEMP/images"
+          cp "$RUNNER_TEMP/site/kmini-1-esp8266.bin" "$RUNNER_TEMP/images/"
+          url=$(grep -o "https://huggingface.co/[^']*" web/flash.js)
+          curl -fsSL --retry 2 -o "$RUNNER_TEMP/images/kmini1.bin" "$url"
+          KMINI_IMAGES="$RUNNER_TEMP/images" node --test web/tests/*.mjs
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
