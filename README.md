@@ -12,7 +12,7 @@ Give the model a short request and a few options as plain text, and it returns a
 
 KMINI-1 is the first English model. It has 2.4M parameters in a 2.5 MB file at 8 bits per weight, and answers in about a second on an ESP8266 with 4 MB of flash.
 
-> **Preview.** The firmware for the ESP8266 is in [Releases](https://github.com/Arkazzae/KMINI/releases). The weights go to [Arkazzae/KMINI-1](https://huggingface.co/Arkazzae/KMINI-1) on Hugging Face; that repository is not public yet.
+> **Preview.** The weights are on Hugging Face as [Arkazzae/KMINI-1](https://huggingface.co/Arkazzae/KMINI-1). The firmware for the ESP8266 is in [Releases](https://github.com/Arkazzae/KMINI/releases).
 
 <p align="center">
   <img src="docs/assets/benchmarks.png" width="100%" alt="KMINI-1 benchmarks. Decision accuracy: the 33M teacher cross-encoder 90.7%, KMINI-1 (2.4M) 87.4%, all-MiniLM-L6-v2 (22.7M) 85.6%, potion-base-8M (7.6M) 82.8%, potion-base-2M (1.9M) 78.9%. Top-1 accuracy on three HINT3 chatbots, for KMINI-1, MiniLM-L6 and potion-2M: curekart 53.8%, 54.9%, 43.4%; powerplay11 47.5%, 49.2%, 41.4%; sofmattress 48.9%, 43.5%, 35.6%.">
