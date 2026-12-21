@@ -72,7 +72,7 @@ echo "turn the heating down a bit|Lower the temperature|Raise the temperature|Tu
 
 `best` is the option with the highest probability and `act` tells whether it reached the threshold.
 
-On an ESP8266 with 4 MB of flash, write the firmware from Releases and the weights. This replaces the program on the board, so read a backup first.
+On an ESP8266 with 4 MB of flash, install it from the browser at [arkazzae.github.io/KMINI](https://arkazzae.github.io/KMINI/) in Chrome or Edge. Or write the firmware from Releases and the weights with esptool. Either way this replaces the program on the board, so keep a backup.
 
 ```sh
 esptool.py --port PORT read_flash 0 0x400000 backup.bin
