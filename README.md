@@ -94,10 +94,12 @@ One call takes up to 32 options, 24 words of request and 8 words per option. Fur
 
 ### Training
 
+The [KMINI-1 training recipe](training/README.md) includes the PyTorch code, a small CPU example and the exporter for the C runtime.
+
 Hashed word and character n-gram vectors, one convolution and one self-attention layer, trained from random weights in two stages:
 
 1. General English: 4.5M short texts from [GooAQ](https://github.com/allenai/gooaq) (Apache-2.0) and [C4](https://huggingface.co/datasets/allenai/c4) (ODC-BY), matching the embeddings of `sentence-transformers/all-MiniLM-L6-v2`.
-2. The task: 17,520 requests written by people from [CLINC150](https://github.com/clinc/oos-eval) (CC BY 3.0) and [HWU64](https://github.com/xliuhw/NLU-Evaluation-Data) (CC BY 4.0), and about 54,000 synthetic requests, with a 33M cross-encoder as the teacher.
+2. The task: a pool of 17,520 requests written by people from [CLINC150](https://github.com/clinc/oos-eval) (CC BY 3.0) and [HWU64](https://github.com/xliuhw/NLU-Evaluation-Data) (CC BY 4.0), and about 54,000 synthetic requests, with a 33M cross-encoder as the teacher.
 
 ## License
 
