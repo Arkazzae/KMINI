@@ -1,5 +1,7 @@
 # KMINI 27.5M
 
+[Technical report](../../paper/KMINI.pdf) · [Checkpoint scores](../../paper/checkpoints.csv) · [How to read the metrics](../../docs/evaluation.md)
+
 KMINI 27.5M is a bidirectional English encoder. It maps each token to a 384-dimensional vector. The first experiment asks whether a small model can find a value in a request when given a short description of the field.
 
 For example, given `Book a table for six in London` and the description `number of people`, the target is `six`. For `city`, it is `London`. For `restaurant name`, the correct answer is empty.
@@ -14,6 +16,10 @@ For example, given `Book a table for six in London` and the description `number 
 | Normalization | RMSNorm before each sublayer and at the output |
 | Text | Lowercase WordPiece with 16,384 entries and separate digits |
 | Pretraining | Masked language modeling, 256 tokens per sequence, target of 50 billion input tokens |
+
+## Interim extraction results
+
+The 26 December 2026 report covers 13 checkpoints through step 260,000 (33.24 billion tokens). At this step, two seeds scored 48.4% and 45.4% sentence exact match after adaptation on 350 examples. Mean span F1 was 71.05. These scores use 700 SNIPS validation requests with the correct intent supplied. See the [report and aggregate data](../../paper/) for the full curve and limitations.
 
 ## Getting started
 

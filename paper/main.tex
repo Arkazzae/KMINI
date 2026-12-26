@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,booktabs,array,xcolor,fancyhdr,pgfplots,pgfplotstable}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{162E45}
+\definecolor{sea}{HTML}{00746B}
+\definecolor{copper}{HTML}{AF4B1D}
+\definecolor{muted}{HTML}{4B6071}
+\definecolor{grid}{HTML}{D6DFE4}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={KMINI: Menu selection on a microcontroller and field extraction during pretraining},pdfauthor={KMINI Project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}KMINI\enspace\textcolor{sea}{/}\enspace TECHNICAL REPORT}
+\fancyhead[R]{\sffamily\small\color{muted}26 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}KMINI Project\quad\textcolor{sea}{/}\quad\href{https://github.com/Arkazzae/KMINI}{github.com/Arkazzae/KMINI}}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grid}\leaders\hrule height .6pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\parttitle}[2]{\par{\color{sea}\sffamily\small\bfseries #1\par}\vspace{2pt}{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\topic}[1]{\par\addvspace{9pt}{\color{ink}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\note}[2]{\par{\sffamily\small\color{muted}\textbf{\color{sea}#1}\enspace #2\par}}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{ink}#1}}}
+\begin{document}
+\pgfplotstableread[col sep=comma]{checkpoints.csv}\measures
+\pgfplotsset{trace/.style={
+    width=146mm,height=41mm,scale only axis,xmin=14,xmax=266,
+    xtick={20,60,100,140,180,220,260},yticklabel style={font=\small\sffamily,color=muted},
+    xticklabel style={font=\small\sffamily,color=muted},axis lines=left,axis line style={draw=grid},
+    tick style={draw=grid},ymajorgrids=true,grid style={color=grid,thin},tick align=outside,
+    every axis plot/.append style={line width=1.15pt,mark size=1.9pt}}}
+
+{\sffamily\color{sea}\bfseries KMINI\enspace / \enspace RESEARCH PREVIEW\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{25}{28}\selectfont
+Menu selection on a microcontroller\\
+and field extraction during pretraining\par}
+\vspace{4pt}
+{\sffamily\color{muted}KMINI Project \quad $\cdot$ \quad Technical report, version 1 \quad $\cdot$ \quad 26 December 2026\par}
+\topic{Abstract}
+A voice interface can select the right action and still miss an argument. We study these decisions separately in two small English models. KMINI 2.4M selects an option from a changing menu or abstains. The released INT8 file scores 87.53\% on 16,218 held-out menus. On an ESP8266EX, the C runtime uses 32,688 bytes of working memory and takes 1.04 seconds on average for menus of two to six options.
+
+KMINI 27.5M learns to predict masked tokens. We measure field extraction at 13 checkpoints of one ongoing run. From the first four checkpoints to the latest four, mean span F1 rises from 69.45 to 71.08, while the share of requests with every selected field correct moves from 46.91\% to 46.73\%. Accuracy rises for one adaptation seed and falls for the other. These observations motivate a controlled test of example diversity and fine-tuning settings.
+
+\topic{What changes over 33.24 billion tokens?}
+{\sffamily\small\bfseries\color{ink}A\quad Masked-token validation loss\par}
+\begin{tikzpicture}
+\begin{axis}[trace,ymin=2.60,ymax=2.96,ytick={2.6,2.7,2.8,2.9},xticklabels=\empty]
+\addplot[sea,mark=*] table[x expr=\thisrow{step}/1000,y=val_mlm] {\measures};
+\end{axis}
+\end{tikzpicture}\par
+{\sffamily\small\bfseries\color{ink}B\quad Sentence exact match after adaptation (\%)\hfill
+\textcolor{sea}{Seed 1}\quad\textcolor{copper}{Seed 2}\quad Mean\par}
+\begin{tikzpicture}
+\begin{axis}[trace,ymin=43.5,ymax=50.4,ytick={44,46,48,50},
+xlabel={Pretraining steps (thousands)},xlabel style={font=\small\sffamily,color=muted}]
+\addplot[sea,mark=*,densely dashed] table[x expr=\thisrow{step}/1000,y=em_1] {\measures};
+\addplot[copper,mark=square*,dotted] table[x expr=\thisrow{step}/1000,y=em_2] {\measures};
+\addplot[ink,mark=diamond*,line width=1.6pt,mark size=2.6pt] table[x expr=\thisrow{step}/1000,y expr=(\thisrow{em_1}+\thisrow{em_2})/2] {\measures};
+\end{axis}
+\end{tikzpicture}
+\note{Figure 1.}{Each point in A uses the same masked validation batches. In B, two fresh copies of each encoder undergo supervised training and adaptation on 350 SNIPS examples each. Both runs use the same 700 validation requests. Lines connect observations. The axes cover the observed ranges.}
+
+\newpage
+\parttitle{01\quad KMINI 2.4M}{Selecting a menu option or abstaining}
+A caller supplies an English request and a list of labels. For \emph{turn the heating down a bit}, the model can select \emph{Lower the temperature}. If the caller offers only lighting controls, the appropriate decision is to abstain. The runtime returns scores and a decision flag. The application controls any subsequent action.
+
+\topic{A decision rule for a changing menu}
+The 2,399,011-parameter student combines hashed word and character $n$-grams, a convolution and one self-attention layer. A shared encoder maps the request and each label to token features and pooled vectors. A scorer combines token matches, pooled similarity and lexical overlap. A small network adjusts each fit score using the other options in the menu.
+
+For adjusted logits $z_1,\ldots,z_K$, a fixed zero logit represents abstention. The caller receives the best option $j$ and a threshold decision
+\[
+ p_i=\frac{\exp(z_i)}{1+\sum_{k=1}^{K}\exp(z_k)},\qquad
+ j=\arg\max_{1\le i\le K}p_i,\qquad
+ \mathrm{act}=\mathbf{1}[p_j\ge\tau].
+\]
+The remaining mass is the probability of no fit. We choose $\tau$ on validation menus after quantization. Adding distractors can change both $p_j$ and the decision.
+
+\topic{Distillation and export}
+The first stage matches six-layer MiniLM sentence embeddings [1] on about 4.5 million short texts from \href{https://github.com/allenai/gooaq}{GooAQ} and \href{https://huggingface.co/datasets/allenai/c4}{English C4}. Task training uses 17,267 human requests from CLINC150 and HWU64 [2,3] after filtering and 54,487 synthetic requests. The student combines supervised decisions, embedding matching and scores from a 12-layer MiniLM cross-encoder. Row-wise INT8 weights, scales and remaining floating-point parameters occupy 2,547,200 bytes.
+
+\topic{Held-out decisions and the cost of abstention}
+Three task runs share one pretrained initialization. On 16,218 sealed core menus, their INT8 decision accuracies are 87.89\%, 87.78\% and 87.53\% (mean 87.73\%). A correct decision selects the right option when available and abstains otherwise. The core excludes 978 additional out-of-scope cases. Table 1 uses the released third run.
+
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Threshold & Correct selection & Wrong selection & Act when no fit\\
+\midrule
+0.3938 (default) & 92.03\% & 1.63\% & 17.10\%\\
+0.692 & 81.6\% & 0.24\% & 5.1\%\\
+0.783 & 75.7\% & 0.12\% & 3.0\%\\
+\bottomrule
+\end{tabular*}\par}
+\note{Table 1.}{The middle columns condition on menus containing a correct option. The model abstains on the rest. The last column uses only menus with no fitting option.}
+
+\topic{Device measurements}
+On 300 validation menus of two to six options, the ESP8266EX at 160 MHz agreed with desktop C on both index and decision in every case. Mean latency was 1.04 s, the 95th percentile 1.45 s and the maximum 1.69 s. A separate 20-option test took 3.1 s per request. These are measurements from the December release [10]. The 32,688-byte working buffer excludes the firmware, stack and weights stored in flash.
+
+\newpage
+\parttitle{02\quad KMINI 27.5M}{Measuring transfer from masked text}
+An application that already knows the intent can ask for one field at a time. Given \emph{book a table for six in London}, the queries \emph{number of people}, \emph{city} and \emph{restaurant name} should yield \emph{six}, \emph{London} and an empty set. This experiment supplies the intent. It measures extraction in isolation, without the 2.4M selector.
+
+\topic{Pretraining design}
+The bidirectional encoder has 27,534,720 parameters including its embedding table. Its 12 layers use width 384, six attention heads, rotary positions [4], pre-layer RMS normalization and SwiGLU blocks of width 1,024. A final RMS normalization precedes the output. The vocabulary contains 16,384 lowercased WordPiece entries and separates digits. The maximum sequence length is 256 tokens.
+
+We train from random weights with a masked language modeling (MLM) objective [5]. The token mix targets 50\% FineWeb-Edu, 49.5\% FineWeb [6] and 0.5\% short texts from GooAQ and C4. The stream can revisit passages. Token counts include special tokens and exclude padding. They measure input volume. Normalized text filters exclude held-out requests but cannot rule out paraphrases or partial overlaps.
+
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Setting & Pretraining configuration\\
+\midrule
+Budget & 50 billion input tokens, estimated 391,140 updates\\
+Effective batch & Four batches of up to 32,768 padded positions each\\
+Optimizer & AdamW, $\beta=(0.9,0.98)$, $\epsilon=10^{-6}$, weight decay 0.01\\
+Schedule & 1\% warm-up, peak 0.001, linear decay over final 20\%\\
+Masking & 30\% of eligible positions, then 15\% in the final 20\%\\
+Validation & 24 fixed batches with fixed masks at the initial rate\\
+\bottomrule
+\end{tabular*}\par}
+\note{Table 2.}{The 260,000-step cutoff precedes both scheduled changes. Every selected target is replaced by the mask token. Training ties the output vocabulary weights to the input embedding table.}
+
+\topic{A fresh extraction model at each checkpoint}
+For each seed we load a new copy of the encoder and attach a linear head with three outputs. We feed the field description and the utterance together, separated by special tokens. The first subtoken of each utterance word predicts a beginning, inside or outside tag. Inputs are limited to 24 normalized words, each represented by up to eight subtokens. We update the entire copy during both phases.
+
+\lab{Transfer.} We draw 32 requests per source per update from 11,502 English MASSIVE [7] and 45,409 English PRESTO [8] training rows retained by the reader. Each request yields three field queries, including absent fields. We randomly vary some field descriptions. We discard PRESTO rows when a parsed value has no unique match in the normalized request. After 1,500 updates, we score the SNIPS [9] validation set. Peak learning rates are $2\times10^{-4}$ for the encoder and $10^{-3}$ for the head.
+
+\lab{Adaptation.} We sample 50 SNIPS training rows per intent, 350 in total. Over 375 updates we draw 44 of these rows with replacement and nine from each previous source per update. Each SNIPS draw asks about up to three fields. This produces 16,500 draws, about 47 per training row on average. Each phase starts a fresh AdamW optimizer and a one-cycle schedule. Both peak rates halve during adaptation.
+
+\newpage
+\parttitle{03\quad RESULTS}{Span gains and sentence accuracy}
+The 700 SNIPS validation requests cover seven intents equally. For each request $i$, the known intent determines the fields $Q_i$ to query. The protocol asks 3,300 questions over 25 distinct field names. It keeps 1,237 of 1,794 annotated spans. The selected fields vary from one per request for creative work search to nine for restaurant booking. All comparisons use normalized word positions with the end index excluded.
+
+Let $P_{iq}$ and $G_{iq}$ denote predicted and gold sets of spans. A request passes only when every queried field agrees, including the empty ones. We report sentence exact match (EM) and micro-averaged span F1 on a 0--100 scale
+\[
+  \mathrm{EM}=\frac{100}{700}\sum_{i=1}^{700}\prod_{q\in Q_i}
+  \mathbf{1}[P_{iq}=G_{iq}],\qquad
+  \mathrm{F1}=\frac{200\,TP}{2\,TP+FP+FN}.
+\]
+We pool true positives, false positives and false negatives over request--field pairs within a run. A span requires both boundaries to match. The legacy key \texttt{whole\_json} stores EM. The evaluation never generates a JSON string or attempts a tool call.
+
+\topic{All completed measurements at the cutoff}
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+& & & & \multicolumn{4}{c}{After 350-example adaptation}\\
+\cmidrule(l){5-8}
+Step (k) & Tokens (B) & MLM loss & EM before & EM 1 & EM 2 & Mean EM & Mean F1\\
+\midrule
+20  & 2.56 & 2.9271 & 10.10 & 46.3 & 45.4 & 45.85 & 67.65\\
+40  & 5.11 & 2.8013 & 10.75 & 45.7 & 48.7 & 47.20 & 70.05\\
+60  & 7.67 & 2.7510 & 11.25 & 47.9 & 45.1 & 46.50 & 69.30\\
+80  & 10.23 & 2.7190 & 11.55 & 48.1 & 48.1 & 48.10 & 70.80\\
+\addlinespace[3pt]
+100 & 12.78 & 2.6910 & 10.45 & 46.9 & 49.6 & 48.25 & 71.15\\
+120 & 15.34 & 2.6819 & 11.95 & 47.7 & 47.6 & 47.65 & 71.15\\
+140 & 17.90 & 2.6662 & 12.55 & 47.6 & 44.9 & 46.25 & 70.10\\
+160 & 20.46 & 2.6554 & 11.15 & 46.9 & 45.4 & 46.15 & 70.70\\
+180 & 23.01 & 2.6579 & 11.50 & 47.1 & 44.4 & 45.75 & 70.05\\
+\addlinespace[3pt]
+200 & 25.57 & 2.6517 & 10.55 & 49.3 & 45.3 & 47.30 & 71.85\\
+220 & 28.13 & 2.6406 & 11.35 & 47.7 & 44.7 & 46.20 & 70.95\\
+240 & 30.68 & 2.6366 & 11.15 & 48.6 & 44.4 & 46.50 & 70.45\\
+260 & 33.24 & 2.6335 & 11.30 & 48.4 & 45.4 & 46.90 & 71.05\\
+\bottomrule
+\end{tabular*}\par}
+\note{Table 3.}{Each row uses one encoder and two fine-tuning seeds. EM before adaptation averages those seeds after MASSIVE and PRESTO training. Probe scores were logged to one decimal place. Extra digits in the means reflect arithmetic on rounded inputs. MLM loss averages the validation batches.}
+
+\topic{What the mean conceals}
+To reduce dependence on a single endpoint we compare the first and last four checkpoints, an exploratory choice. Mean MLM loss falls from 2.800 to 2.641. Span precision rises from 70.38 to 71.68 and recall from 68.61 to 70.53. Mean EM changes by $-0.19$ percentage points. The endpoint comparison alone gives $+1.05$ points.
+
+Seed 1 improves from 47.00 to 48.50 EM, while seed 2 falls from 46.83 to 44.95. The mean absolute gap grows from 1.68 to 3.55 points. The two 350-row draws share only seven rows. The seed also affects head initialization and sampling order, so this comparison cannot isolate which source of variation accounts for the gap.
+
+\newpage
+\parttitle{04\quad DIAGNOSTICS}{Which fields are hard to recover?}
+The nine most frequent fields account for 830 of 1,237 selected validation spans. Table 4 compares exact span F1 with the number of validation values that occur in the corresponding SNIPS adaptation subset. A value counts as seen if its sequence of normalized words occurs under the same field name. Each occurrence in validation counts separately.
+
+{\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Field & Gold & Train 1 / 2 & Seen 1 / 2 & F1 (s1) & F1 (s2) & Mean F1\\
+\midrule
+\texttt{object\_name} & 151 & 72 / 73 & 0 / 0 & 55.2 & 53.7 & 54.45\\
+\texttt{timeRange} & 110 & 57 / 48 & 16 / 15 & 79.2 & 72.2 & 75.70\\
+\texttt{playlist} & 109 & 55 / 56 & 2 / 3 & 65.3 & 67.0 & 66.15\\
+\texttt{artist} & 109 & 50 / 44 & 1 / 1 & 78.4 & 79.8 & 79.10\\
+\texttt{rating\_value} & 100 & 50 / 50 & 100 / 100 & 96.9 & 97.0 & 96.95\\
+\texttt{city} & 71 & 35 / 42 & 0 / 0 & 51.4 & 50.0 & 50.70\\
+\texttt{restaurant\_type} & 62 & 32 / 34 & 49 / 36 & 75.8 & 67.3 & 71.55\\
+\texttt{rating\_unit} & 61 & 29 / 27 & 61 / 61 & 98.4 & 93.1 & 95.75\\
+\texttt{party\_size\_number} & 57 & 28 / 23 & 46 / 33 & 97.4 & 96.4 & 96.90\\
+\bottomrule
+\end{tabular*}\par}
+\note{Table 4.}{Gold and Train count spans in validation and in each 350-row draw. Seen counts validation spans with a matching training value. Scores use the 260,000-step encoder after adaptation. The accompanying field table covers all 25 fields.}
+
+\topic{How value overlap relates to F1}
+Both adaptation sets contain every validation rating value. Neither contains a matching city or object name under the same field. Cities and titles score about 43 to 46 F1 points below rating values. The same test for artists finds just one matching occurrence per seed, yet artist F1 reaches 79.10. Field descriptions, context, span length and training outside SNIPS may all contribute. We cannot infer what the encoder saw during pretraining from this overlap check.
+
+At least one of \texttt{city}, \texttt{object\_name} and \texttt{playlist} occurs in 331 of 700 requests. This count measures exposure to those fields. Estimating how many requests they invalidate requires predictions grouped by request, which the original probe did not retain.
+
+\topic{Why F1 and exact match can diverge}
+Among the 700 requests, 37 have no selected value, 297 have one and 366 have several. Correcting a missed city in a request that still has the wrong date improves span counts while leaving the request incorrect. Predicting an extra value for an absent field also invalidates a request.
+
+We checked the scorer by feeding it the gold tags. Both metrics reached 100. Removing one gold span from each of 70 distinct requests left 1,167 true positives, 70 misses and no extra spans. F1 was then 97.1 and EM was 90.0. Always returning empty sets yielded 5.3 EM. These checks illustrate the scoring rule. The checkpoint aggregates cannot establish where the observed span gains occurred.
+
+\newpage
+\parttitle{05\quad DISCUSSION}{What the current run can establish}
+The selector and the extraction probe answer different questions. Their accuracy values cannot be ranked against one another. The released selector accepts 17.10\% of no-fit menus at its default threshold, rising to 34.4\% on held-out banking menus. An application should measure this error on its own menus before connecting the decision to an action.
+
+For extraction, masked-token prediction improved over the observed interval. We see little change in mean sentence accuracy after adaptation. These measurements share one pretraining trajectory, two seeds and a repeatedly evaluated validation set. They do not establish a model capacity limit or predict the final score. The lower masking rate and learning-rate decay remain unobserved.
+
+\topic{A controlled follow-up}
+The proposed comparison reserves 700 distinct development requests from SNIPS training data and protects the original validation split. At each checkpoint, three paired seeds compare a 350-row baseline with a nested 1,400-row draw, a lower encoder peak rate of $5\times10^{-5}$ and a frozen encoder. The training steps stay fixed. Separating the random streams makes the comparisons easier to interpret.
+
+A gain from more examples across checkpoints would support increasing supervision diversity. A larger late-checkpoint gain at a lower learning rate would motivate a closer look at how adaptation alters the encoder. Saving spans for each request will allow paired counts of corrections and regressions. These are planned tests.
+
+\topic{Reproducibility and scope}
+The \href{https://github.com/Arkazzae/KMINI/tree/14bd5ec044123ffd9bd80de9f0887ab876b7dad2/models}{portable training and evaluation code} and \href{https://github.com/Arkazzae/KMINI/tree/main/paper}{report sources} document both protocols. Run \texttt{python3 paper/summarize.py} from the repository root to verify the checkpoint summaries and field counts. The CSVs contain aggregates only. Original splits, normalized corpora and the research encoder are outside the release. The public examples exercise the code and cannot reproduce the original scores by themselves.
+
+\topic{References and release artifacts}
+\newcommand{\entry}[2]{\par\noindent\hangindent=7mm\makebox[7mm][l]{\color{muted}[#1]}#2\par}
+{\small\setlength{\parskip}{3.2pt}
+\entry{1}{Wang et al. (2020). \href{https://arxiv.org/abs/2002.10957}{MiniLM.} NeurIPS. Sentence checkpoints \href{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}{all-MiniLM-L6-v2} and \href{https://huggingface.co/sentence-transformers/all-MiniLM-L12-v2}{all-MiniLM-L12-v2}.}
+\entry{2}{Larson et al. (2019). \href{https://aclanthology.org/D19-1131/}{An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction.} EMNLP-IJCNLP.}
+\entry{3}{Liu et al. (2019). \href{https://arxiv.org/abs/1903.05566}{Benchmarking Natural Language Understanding Services for Building Conversational Agents.} arXiv:1903.05566.}
+\entry{4}{Su et al. (2021). \href{https://arxiv.org/abs/2104.09864}{RoFormer.} arXiv:2104.09864.}
+\entry{5}{Devlin et al. (2019). \href{https://aclanthology.org/N19-1423/}{BERT.} NAACL-HLT.}
+\entry{6}{Penedo et al. (2024). \href{https://arxiv.org/abs/2406.17557}{The FineWeb Datasets.} arXiv:2406.17557.}
+\entry{7}{FitzGerald et al. (2022). \href{https://arxiv.org/abs/2204.08582}{MASSIVE.} arXiv:2204.08582.}
+\entry{8}{Goel et al. (2023). \href{https://aclanthology.org/2023.emnlp-main.667/}{PRESTO.} EMNLP.}
+\entry{9}{Coucke et al. (2018). \href{https://arxiv.org/abs/1805.10190}{Snips Voice Platform.} arXiv:1805.10190.}
+\entry{10}{KMINI Project (2026). \href{https://github.com/Arkazzae/KMINI/releases/tag/kmini-1-v0.1.0}{KMINI-1 v0.1.0 firmware}, \href{https://huggingface.co/Arkazzae/KMINI-1/tree/a2759a072c22fec7d1f18753091b19ad525b44cb}{INT8 weights} and \href{https://github.com/Arkazzae/KMINI/tree/main/models/kmini-2.4m}{model card}.}
+}
+
+\end{document}

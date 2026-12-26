@@ -5,8 +5,8 @@ const messages = {
   unsupported: 'This browser cannot open serial ports. Use Chrome or Edge on a computer.',
   denied: 'The browser did not allow access to the port.',
   open: 'The port could not be opened. Close other programs and tabs that use it, then try again.',
-  firmware: 'The board did not answer as KMINI-1. Install it above, then connect again.',
-  init: 'The board runs KMINI-1 but cannot read the weights. Install again above.',
+  firmware: 'The board did not answer as KMINI 2.4M. Install it above, then connect again.',
+  init: 'The board runs KMINI 2.4M but cannot read the weights. Install again above.',
   reset: 'The board restarted. Connect again.',
   timeout: 'The board did not answer in time. Connect again.',
   response: 'The board sent an answer this page cannot read. Connect again.',
@@ -27,7 +27,7 @@ function show(code) {
   $('try-failure').hidden = !code;
 }
 function state() {
-  $('link').textContent = board.connected ? 'Connected to KMINI-1' : busy ? 'Connecting…' : 'Not connected';
+  $('link').textContent = board.connected ? 'Connected to KMINI 2.4M' : busy ? 'Connecting…' : 'Not connected';
   $('connect').textContent = board.connected ? 'Disconnect' : 'Connect';
   $('connect').disabled = busy;
   $('send').disabled = busy || !board.connected;
@@ -49,8 +49,8 @@ function render(options, answer) {
   const best = options[answer.best];
   $('decision').textContent = answer.act ? best : 'Nothing';
   $('explanation').textContent = answer.act
-    ? 'The best option reached the threshold, so the board acts on it.'
-    : 'No option reached the threshold of 0.39, so the board does nothing.';
+    ? 'The best option reached the threshold, so the board selected it.'
+    : 'No option reached the stored threshold (about 39.38%).';
   $('timing').textContent = (answer.us / 1e6).toFixed(2) + ' s on the board';
   $('scores').replaceChildren(
     ...options.map((label, i) => row(label, answer.probs[i], answer.act && i === answer.best)),

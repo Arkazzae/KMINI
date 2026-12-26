@@ -1,5 +1,7 @@
 # KMINI 2.4M
 
+[USB installer](https://arkazzae.github.io/KMINI/) · [C and serial API](../../docs/runtime.md) · [Evaluation guide](../../docs/evaluation.md) · [Paper](../../paper/KMINI.pdf)
+
 KMINI 2.4M is an English menu selector. It has 2,399,011 parameters in a 2.5 MB file at 8 bits per weight, and answers in about a second on an ESP8266 with 4 MB of flash.
 
 > **Preview.** Earlier releases use the name KMINI-1. The weights are on Hugging Face as [Arkazzae/KMINI-1](https://huggingface.co/Arkazzae/KMINI-1). The firmware for the ESP8266 is in [Releases](https://github.com/Arkazzae/KMINI/releases).
@@ -79,7 +81,7 @@ One call takes up to 32 options, 24 words of request and 8 words per option. Fur
 
 ## Limitations
 
-- English only, one request at a time. Only the letters a to z and digits are read.
+- English only, one request at a time. Words use ASCII letters and digits with an optional apostrophe suffix.
 - It picks from the menu. It does not generate text, extract values such as "twenty minutes", or reason over rules or JSON.
 - It is weakest far from its training data: on banking it acts on 35% of the menus where nothing fits. Use a stricter threshold, or a confirmation, where a wrong action has a cost.
 - Indirect requests such as "my room feels like a sauna" often go unanswered.

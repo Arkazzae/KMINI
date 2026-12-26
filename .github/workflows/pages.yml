@@ -1,4 +1,4 @@
-name: Installer page
+name: KMINI Pages
 
 on:
   workflow_dispatch:
@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/pages.yml"
       - "web/**"
+      - "paper/**"
       - "models/kmini-2.4m/firmware/esp8266/notices/**"
 
 permissions:
@@ -27,6 +28,7 @@ jobs:
       - name: Build the page with the released firmware
         run: |
           npm ci --prefix web --ignore-scripts --no-audit --no-fund
+          python3 -B paper/summarize.py
           python3 -B web/site.py "$RUNNER_TEMP/site"
       - name: Test the installer with the released files
         run: |

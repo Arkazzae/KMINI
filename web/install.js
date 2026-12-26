@@ -136,7 +136,7 @@ async function task(action) {
 
 async function finish(current) {
   const reset = await close();
-  screen('done', 3, current ? 'KMINI-1 is already on this board' : 'KMINI-1 is installed',
+  screen('done', 3, current ? 'KMINI 2.4M is already on this board' : 'KMINI 2.4M is installed',
     current ? 'Both images on the board match the release. Nothing was written.'
       : 'Reading the flash back confirmed the SHA-256 of the firmware and the weights. Keep the backup.',
     reset ? 'To try it, connect below and select the same port again.' : 'Unplug the board and plug it in again, then connect below.');
@@ -217,7 +217,7 @@ async function save() {
 async function write() {
   const confirmed = $('consent').checked;
   if (!confirmed) return;
-  screen('writing', 2, 'Installing KMINI-1',
+  screen('writing', 2, 'Installing KMINI 2.4M',
     'After writing, the installer reads the firmware and the weights back and checks them.', waitText);
   controls();
   await session.install(confirmed);

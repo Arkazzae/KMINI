@@ -4,6 +4,8 @@
 
 # KMINI
 
+[USB installer](https://arkazzae.github.io/KMINI/) · [Documentation](docs/) · [Technical report (PDF)](https://arkazzae.github.io/KMINI/KMINI.pdf) · [LaTeX and results](paper/)
+
 KMINI is a family of small English models for choosing actions and extracting values from requests. Each model folder contains the training code and recipe. The sizes are parameter counts in millions.
 
 | Model | Parameters | What it does | Status |
@@ -11,9 +13,9 @@ KMINI is a family of small English models for choosing actions and extracting va
 | [KMINI 2.4M](models/kmini-2.4m/) | 2,399,011 | Picks a menu option or declines all of them | [Weights](https://huggingface.co/Arkazzae/KMINI-1) · [ESP8266 firmware](https://github.com/Arkazzae/KMINI/releases) |
 | [KMINI 27.5M](models/kmini-27.5m/) | 27,534,720 | Encodes text for experiments in locating parameter values | Pretraining in progress · no released weights |
 
-[Install KMINI 2.4M on an ESP8266](https://arkazzae.github.io/KMINI/) in Chrome or Edge over USB.
-
 ## Try a model
+
+To run KMINI 2.4M on an ESP8266EX with 4 MiB of flash and a 26 MHz crystal, open the [USB installer](https://arkazzae.github.io/KMINI/#install) in desktop Chrome or Edge. Installing overwrites flash. [Save and check a backup](docs/README.md#install-and-test-over-usb) first. You can [try requests on the board](https://arkazzae.github.io/KMINI/#try) from the same page.
 
 [KMINI 2.4M](models/kmini-2.4m/README.md#use) runs offline on a computer or an ESP8266. The published files retain the original KMINI-1 identifier. To build the command-line program from the repository root, put the downloaded `kmini1.bin` in the current directory and run
 
@@ -28,6 +30,10 @@ echo 'turn the heating down a bit|Lower the temperature|Raise the temperature|Se
 - [27.5M training recipe](models/kmini-27.5m/training/) covers the tokenizer, data preparation, masked language modeling and checkpoint recovery. [Extraction experiments](models/kmini-27.5m/experiments/) compare supervision, learning rates and a frozen encoder.
 
 The two evaluations measure different tasks. The menu selector chooses an action. The extraction test supplies the relevant fields and checks the exact words that belong to each field.
+
+## Technical report
+
+[Menu selection on a microcontroller and field extraction during pretraining](paper/KMINI.pdf) covers the released selector and 13 checkpoints of the ongoing encoder run. At 33.24 billion tokens, the encoder probe averages 46.90% sentence exact match and 71.05 span F1 after adaptation on 350 examples. See the [evaluation guide](docs/evaluation.md) for a worked example and [the report sources](paper/) to recompute the summaries.
 
 ## License
 

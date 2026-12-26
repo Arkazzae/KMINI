@@ -10,6 +10,7 @@ its size and SHA-256 must match flash.js. The page downloads the weights from Hu
 repository is public; do not publish a site built with it.
 """
 import argparse
+import csv
 import hashlib
 import re
 import shutil
@@ -35,6 +36,38 @@ def checked(data, name, images):
     if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
         raise SystemExit(f"{name} does not match flash.js (size or SHA-256)")
     return data
+
+
+def publish_paper(out):
+    """Build the plot directly from the same two seed columns as Figure 1."""
+    for name in ("KMINI.pdf", "checkpoints.csv"):
+        shutil.copyfile(ROOT / "paper" / name, out / name)
+    with (out / "checkpoints.csv").open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    points = [(int(r["step"]) // 1000, (float(r["em_1"]) + float(r["em_2"])) / 2)
+              for r in rows]
+    if [x for x, _ in points] != list(range(20, 261, 20)) or not all(44 <= y <= 50 for _, y in points):
+        raise ValueError("Check the chart scale and update the accompanying text")
+
+    def x(step):
+        return 48 + (step - 20) * 1.7
+
+    def y(em):
+        return 14 + (50 - em) * 19
+
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="480" height="184" viewBox="0 0 480 184">',
+           '<g fill="#4c565e" font-family="system-ui, sans-serif" font-size="14">']
+    for value in (44, 46, 48, 50):
+        svg += [f'<text x="0" y="{y(value)+5}">{value}%</text>',
+                f'<path d="M48 {y(value)}H456" stroke="#d7d9d9"/>']
+    for step in range(20, 261, 40):
+        svg.append(f'<text x="{x(step)}" y="150" text-anchor="middle">{step}k</text>')
+    svg.append('<text x="252" y="178" text-anchor="middle">Pretraining steps</text></g>')
+    path = " ".join(f"{x(step):g},{y(value):g}" for step, value in points)
+    svg.append(f'<polyline points="{path}" fill="none" stroke="#1949c5" stroke-width="2.5"/>')
+    for step, value in points:
+        svg.append(f'<circle cx="{x(step):g}" cy="{y(value):g}" r="4" fill="#1949c5"/>')
+    (out / "extraction.svg").write_text("\n".join(svg + ["</svg>"]), encoding="utf-8")
 
 
 def main():
@@ -67,6 +100,7 @@ def main():
         line = re.search(r"export const WEIGHTS_URL = '[^']+';", flash_js)
         flash_js = flash_js.replace(line[0], "export const WEIGHTS_URL = 'kmini1.bin';")
     (out / "flash.js").write_text(flash_js)
+    publish_paper(out)
 
     for name in ("index.html", "style.css", "install.js", "try.js", "serial.js"):
         shutil.copyfile(WEB / name, out / name)

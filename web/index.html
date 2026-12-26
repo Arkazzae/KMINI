@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Install KMINI-1 on an ESP8266 over USB from the browser, then send the board requests.">
+  <meta name="description" content="Install KMINI 2.4M on an ESP8266 over USB, test English requests offline and read the technical report on KMINI 2.4M and 27.5M.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>KMINI-1 · Install on an ESP8266</title>
+  <title>KMINI · ESP8266 installer and technical report</title>
   <link rel="icon" href="mark.png">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="install.js"></script>
@@ -14,12 +14,13 @@
 </head>
 <body>
   <header class="wrap">
-    <a class="brand" href="./"><img src="mark.png" alt="" width="44" height="44">KMINI<span>1</span></a>
+    <a class="brand" href="./"><img src="mark.png" alt="" width="44" height="44">KMINI</a>
     <nav>
       <a href="#install">Install</a>
       <a href="#try">Try it</a>
+      <a href="#paper">Paper</a>
+      <a href="https://github.com/Arkazzae/KMINI/tree/main/docs">Docs ↗</a>
       <a href="https://github.com/Arkazzae/KMINI">GitHub ↗</a>
-      <a href="https://huggingface.co/Arkazzae/KMINI-1">Hugging Face ↗</a>
     </nav>
   </header>
   <main>
@@ -27,8 +28,9 @@
       <div class="wrap">
         <div class="art"><img src="banner.jpg" alt="" width="2000" height="666"></div>
         <div class="intro">
-          <h1>KMINI-1 on an ESP8266</h1>
-          <p>Write the firmware and the weights to your board over USB, then send it requests from this page. The model runs on the board, without a network.</p>
+          <h1>KMINI 2.4M on ESP8266</h1>
+          <p>Give the board a short English request and a menu of actions. It picks one or declines them all. Install over USB, then run the model offline.</p>
+          <div class="resources"><a href="#install">Install on your board ↓</a><a href="KMINI.pdf" target="_blank" rel="noopener">Read the paper ↗</a></div>
         </div>
       </div>
     </div>
@@ -84,7 +86,7 @@
       <div class="wrap">
         <div class="try-head">
           <h2 id="try-heading">Try it on the board</h2>
-          <p>Connect a board that runs KMINI-1, then write a request and the options it may choose from.</p>
+          <p>Connect a board running KMINI 2.4M. The model reads up to 24 words per request and 8 per option. It returns a decision without operating any hardware.</p>
         </div>
         <div class="workspace">
           <form id="ask" novalidate>
@@ -107,15 +109,35 @@ Set a timer</textarea>
           <div class="panel answer" aria-live="polite">
             <div class="answer-head"><h3>Answer</h3><span id="timing"></span></div>
             <p id="decision">No answer yet</p>
-            <p id="explanation">The board acts on the best option when its probability reaches 0.39.</p>
+            <p id="explanation">The board accepts the top option if its score reaches the stored threshold (about 39.38%).</p>
             <div id="scores"></div>
           </div>
         </div>
       </div>
     </section>
+    <section class="research" id="paper" aria-labelledby="paper-title">
+      <div class="wrap workspace">
+        <div>
+          <p class="eyebrow">Technical report · 26 December 2026</p>
+          <h2 id="paper-title">Menu selection on a microcontroller and field extraction during pretraining</h2>
+          <p>Read how KMINI 2.4M performs on an ESP8266 and why we track two measures of field extraction for the larger 27.5M encoder. Its preliminary results cover 13 checkpoints through 33.24 billion tokens.</p>
+          <div class="resources">
+            <a class="primary" href="KMINI.pdf" target="_blank" rel="noopener">Read paper (PDF) ↗</a>
+            <a href="https://github.com/Arkazzae/KMINI/tree/main/paper">Source and data ↗</a>
+          </div>
+        </div>
+        <figure>
+          <h3>KMINI 27.5M · Sentence exact match</h3>
+          <img src="extraction.svg" alt="The average across two fine-tuning seeds ranges from 45.75% to 48.25% and ends at 46.90% after 260,000 pretraining steps." width="480" height="184">
+          <figcaption>Mean over two seeds on 700 SNIPS requests after adaptation on 350 examples. <a href="checkpoints.csv" download>Download CSV</a></figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
   <footer class="wrap">
-    <strong>KMINI-1</strong>
+    <strong>KMINI</strong>
+    <a href="https://github.com/Arkazzae/KMINI/tree/main/docs">Documentation ↗</a>
+    <a href="https://huggingface.co/Arkazzae/KMINI-1">2.4M weights ↗</a>
     <a href="https://github.com/Arkazzae/KMINI/releases/tag/kmini-1-v0.1.0">Release ↗</a>
     <a href="vendor/firmware.txt">Firmware notices</a>
     <a href="vendor/notices.txt">Installer licences</a>
