@@ -1,6 +1,6 @@
 # How to read the KMINI evaluations
 
-The [preprint](../paper/KMINI.pdf) covers two independent evaluations. The smaller model receives an actual menu. The larger model receives a field description selected using the known intent. Neither result measures the success rate of an end-to-end voice assistant.
+The [KMINI 2.4M preprint](../paper/KMINI.pdf) covers action selection from a menu. The separate [27.5M experiment](../models/kmini-27.5m/experiments/results/) supplies a field description selected using the known intent. Neither result measures the success rate of an end-to-end voice assistant.
 
 ## 2.4M decision accuracy
 
@@ -50,4 +50,4 @@ The reference test has 700 requests, 3,300 request–field pairs and 1,237 gold 
 3. Start with the paired `base` and `more` results to measure the effect of 350 versus 1,400 examples at fixed updates. Compare `slow` and `frozen` to `base` separately. Report both the gains and losses by sentence in `paired.csv`. Check `fields.csv` before attributing errors to a particular field.
 4. Record the encoder step, tokenizer, data revision, split, random seeds and per-seed precision, recall, F1 and exact match. Save predictions locally for error analysis.
 
-The [snapshot](../paper/checkpoints.csv) ends at 260,000 pretraining updates, before the scheduled decay. It contains aggregate scores, so it cannot identify individual mistakes. To inspect the window averages without model weights, run `python3 paper/summarize.py` from the repository root.
+The [snapshot](../models/kmini-27.5m/experiments/results/checkpoints.csv) ends at 260,000 pretraining updates, before the scheduled decay. It contains aggregate scores, so it cannot identify individual mistakes. To inspect the window averages without model weights, run `python3 models/kmini-27.5m/experiments/results/summarize.py` from the repository root.

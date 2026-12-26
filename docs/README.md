@@ -9,7 +9,8 @@ KMINI works with short English requests. Choose a starting point by the output y
 | Train a menu selector | [2.4M recipe](../models/kmini-2.4m/training/) | A calibrated INT8 file for the C runtime |
 | Pretrain an encoder | [27.5M recipe](../models/kmini-27.5m/training/) | Tokenizer, encoder checkpoints and recovery state |
 | Locate values in a request | [Experiment guide](evaluation.md) · [Data formats and commands](../models/kmini-27.5m/experiments/) | Word spans for a supplied field |
-| Inspect reported results | [Paper (PDF)](https://arkazzae.github.io/KMINI/KMINI.pdf) · [Sources and aggregate results](../paper/) | Release measurements and a dated training snapshot |
+| Inspect 2.4M measurements | [Paper (PDF)](https://arkazzae.github.io/KMINI/KMINI.pdf) · [Sources and counts](../paper/) | Menu decisions, calibration and ESP8266 measurements |
+| Inspect 27.5M measurements | [Checkpoint results](../models/kmini-27.5m/experiments/results/) | Preliminary extraction scores |
 
 For “book a table for six”, the 2.4M model can choose “Book a restaurant” from a menu. The 27.5M experiment supplies the field “number of people” and looks for “six”. The two systems are evaluated separately. Only the selector has downloadable weights and firmware. Existing filenames and the Hugging Face repository retain the identifier `KMINI-1`.
 

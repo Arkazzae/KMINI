@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Install KMINI 2.4M on an ESP8266 over USB, test English requests offline and read the preprint on KMINI 2.4M and 27.5M.">
+  <meta name="description" content="Install KMINI 2.4M on an ESP8266 over USB, try English requests offline and read the preprint on action selection and abstention.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>KMINI · ESP8266 installer and research paper</title>
   <link rel="icon" href="mark.png">
@@ -119,8 +119,8 @@ Set a timer</textarea>
       <div class="wrap workspace">
         <div>
           <p class="eyebrow">Preprint · 26 December 2026 · 7 pages</p>
-          <h2 id="paper-title">KMINI: Menu Selection on a Microcontroller and Field Extraction During Pretraining</h2>
-          <p>Read how KMINI 2.4M performs on an ESP8266 and why we track two measures of field extraction for the larger 27.5M encoder. Its preliminary results cover 13 checkpoints through 33.24 billion tokens.</p>
+          <h2 id="paper-title">KMINI 2.4M: Selecting Actions and Abstaining on an ESP8266</h2>
+          <p>How does a device decide when none of its actions fit? We describe the model, measure its memory use and latency on an ESP8266EX, and show how changing the threshold affects mistakes on 16,218 held-out menus.</p>
           <div class="resources">
             <a class="primary" href="KMINI.pdf" target="_blank" rel="noopener">Read paper (PDF) ↗</a>
             <a href="KMINI-source.zip" download>LaTeX (ZIP) ↓</a>
@@ -128,9 +128,9 @@ Set a timer</textarea>
           </div>
         </div>
         <figure>
-          <h3>KMINI 27.5M · Sentence exact match</h3>
-          <img src="extraction.svg" alt="The average across two fine-tuning seeds ranges from 45.75% to 48.25% and ends at 46.90% after 260,000 pretraining steps." width="480" height="184">
-          <figcaption>Mean over two seeds on 700 SNIPS requests after adaptation on 350 examples. <a href="checkpoints.csv" download>Download CSV</a></figcaption>
+          <h3>Correct decisions by evaluation group</h3>
+          <img src="decisions.svg" alt="Known intents 95.05%, held-out subjects 89.74%, banking 77.68%." width="480" height="164">
+          <figcaption>The released model scored 87.53% overall in the desktop C runtime at its default threshold. Download the counts by <a href="domains.csv" download>group</a> or <a href="thresholds.csv" download>threshold</a>.</figcaption>
         </figure>
       </div>
     </section>

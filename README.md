@@ -33,7 +33,9 @@ The two evaluations measure different tasks. The menu selector chooses an action
 
 ## Research preprint
 
-[KMINI: Menu Selection on a Microcontroller and Field Extraction During Pretraining](paper/KMINI.pdf) covers the released selector and 13 checkpoints of the ongoing encoder run. At 33.24 billion tokens, the encoder probe averages 46.90% sentence exact match and 71.05 span F1 after adaptation on 350 examples. See the [evaluation guide](docs/evaluation.md) for a worked example and [the paper sources](paper/) to recompute the summaries.
+[KMINI 2.4M: Selecting Actions and Abstaining on an ESP8266](paper/KMINI.pdf) describes the released selector, its training and quantization, and the trade-off between missed actions and false acceptance. The model scores 87.53% on 16,218 held-out menu presentations in desktop C. On an ESP8266EX it uses a 32,688-byte working buffer and averages 1.04 seconds per request for two to six labels. The [paper sources and counts](paper/) reproduce the sealed decision rates.
+
+The [27.5M checkpoint results](models/kmini-27.5m/experiments/results/) are a separate preliminary analysis of the encoder.
 
 ## License
 

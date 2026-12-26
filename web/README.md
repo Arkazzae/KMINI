@@ -16,4 +16,4 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open http://127.0.0.1:8000/ in Chrome or Edge. The tests use simulated flash and a simulated port, and open no real ones.
 
-The [Pages workflow](../.github/workflows/pages.yml) publishes the built directory after the installer tests and report checks pass on main. The builder copies the reviewed report and generates the SVG plot from [checkpoints.csv](../paper/checkpoints.csv). The production bundle includes the firmware. Weights are fetched by the browser only when checking a board.
+The [Pages workflow](../.github/workflows/pages.yml) publishes the built directory after the installer tests and paper checks pass on main. The builder copies the reviewed KMINI 2.4M paper, packages the LaTeX source and generates the SVG plot from [domains.csv](../paper/domains.csv). The production bundle includes the firmware. Weights are fetched by the browser only when checking a board.

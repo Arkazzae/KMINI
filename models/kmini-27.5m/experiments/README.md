@@ -30,6 +30,8 @@ Requests are normalized and limited to 24 words. Each of the first two training 
 
 ## Reference measurement
 
+See the [preliminary results](results/) for the saved two-seed measurements and the script that summarizes them.
+
 ```sh
 python experiments/benchmark.py --sources sources --checkpoint build/run/final --out build/reference-final
 ```
