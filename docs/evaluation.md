@@ -1,6 +1,6 @@
 # How to read the KMINI evaluations
 
-The [technical report](../paper/KMINI.pdf) covers two independent evaluations. The smaller model receives an actual menu. The larger model receives a field description selected using the known intent. Neither result measures the success rate of an end-to-end voice assistant.
+The [preprint](../paper/KMINI.pdf) covers two independent evaluations. The smaller model receives an actual menu. The larger model receives a field description selected using the known intent. Neither result measures the success rate of an end-to-end voice assistant.
 
 ## 2.4M decision accuracy
 

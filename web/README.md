@@ -1,6 +1,6 @@
 # KMINI on GitHub Pages
 
-[Open the installer](https://arkazzae.github.io/KMINI/) · [Board instructions](../docs/#install-and-test-over-usb) · [Technical report](../paper/)
+[Open the installer](https://arkazzae.github.io/KMINI/) · [Board instructions](../docs/#install-and-test-over-usb) · [Preprint](../paper/)
 
 The page installs KMINI 2.4M (released as KMINI-1) on an ESP8266EX over USB with [esptool-js](https://github.com/espressif/esptool-js), then sends requests over Web Serial. It takes the firmware from this repository's release and the weights from Hugging Face, and checks the size and SHA-256 of both. It reads the whole flash twice and verifies a saved backup before allowing a write.
 

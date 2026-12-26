@@ -1,9 +1,12 @@
-# Menu selection on a microcontroller and field extraction during pretraining
+# KMINI: Menu Selection on a Microcontroller and Field Extraction During Pretraining
 
-**KMINI Project · Technical report v1 · 26 December 2026**
-[Read the PDF](https://arkazzae.github.io/KMINI/KMINI.pdf) · [Repository copy](KMINI.pdf) · [LaTeX source](main.tex) · [Evaluation guide](../docs/evaluation.md)
+**KMINI Project · Preprint · 26 December 2026 · 7 pages**
 
-We report the KMINI 2.4M release measurements and an interim analysis of a separate 27.5M encoder. This project report has not undergone peer review. The analysis cutoff is 33,239,125,139 input tokens at step 260,000. The final training stage and proposed follow-up trials are outside this snapshot.
+[Read the PDF](https://arkazzae.github.io/KMINI/KMINI.pdf) · [Download LaTeX sources (ZIP)](https://arkazzae.github.io/KMINI/KMINI-source.zip) · [Repository copy](KMINI.pdf) · [Evaluation guide](../docs/evaluation.md)
+
+We report the KMINI 2.4M release measurements and an interim analysis of the 27.5M encoder. The analysis cutoff is 33,239,125,139 input tokens at step 260,000. The final training stage and proposed follow-up trials are outside this snapshot.
+
+This project preprint has not undergone peer review or been submitted to arXiv. It uses the official [ACL style files](https://github.com/acl-org/acl-style-files/tree/d5adc823ff0f80f98c80405ca0ab66c68e684409) in `preprint` mode. The upstream files [acl.sty](acl.sty) and [acl_natbib.bst](acl_natbib.bst) are included unchanged with their original notices.
 
 ## Recompute the summaries
 
@@ -21,11 +24,15 @@ The [2.4M model card](../models/kmini-2.4m/) and [release](https://github.com/Ar
 
 ## Build the paper
 
-Use Tectonic with a populated TeX cache or network access on the first run. From the repository root, run
+Unpack the source ZIP into an empty directory or work from this repository's `paper/` directory. Use pdfLaTeX and BibTeX with a TeX Live installation including PGFPlots, Times, Inconsolata and microtype. Run these commands in the directory containing [main.tex](main.tex).
 
 ```sh
-mkdir -p build/paper
-(cd paper && tectonic --outdir ../build/paper main.tex)
+pdflatex -halt-on-error main.tex
+bibtex main
+pdflatex -halt-on-error main.tex
+pdflatex -halt-on-error main.tex
 ```
 
-Review `build/paper/main.pdf` before replacing `paper/KMINI.pdf`. The Pages workflow publishes the reviewed PDF. It does not compile TeX.
+The output is `main.pdf`. The figure reads [checkpoints.csv](checkpoints.csv). The tables are typeset directly in the manuscript. BibTeX reads [references.bib](references.bib). Keep all five source files together at the archive root.
+
+The [Pages builder](../web/site.py) copies the reviewed `KMINI.pdf` and creates the source ZIP separately. After edits, rebuild and check the paper before replacing the reviewed PDF. See [arXiv's TeX instructions](https://info.arxiv.org/help/submit_tex.html) for source requirements. The project byline is for this repository edition. Before a formal submission, confirm the full author list, affiliations and consent under [arXiv's author guidance](https://info.arxiv.org/help/prep.html).

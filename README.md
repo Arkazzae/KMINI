@@ -4,7 +4,7 @@
 
 # KMINI
 
-[USB installer](https://arkazzae.github.io/KMINI/) · [Documentation](docs/) · [Technical report (PDF)](https://arkazzae.github.io/KMINI/KMINI.pdf) · [LaTeX and results](paper/)
+[USB installer](https://arkazzae.github.io/KMINI/) · [Documentation](docs/) · [Preprint (PDF)](https://arkazzae.github.io/KMINI/KMINI.pdf) · [LaTeX (ZIP)](https://arkazzae.github.io/KMINI/KMINI-source.zip) · [Results](paper/)
 
 KMINI is a family of small English models for choosing actions and extracting values from requests. Each model folder contains the training code and recipe. The sizes are parameter counts in millions.
 
@@ -31,9 +31,9 @@ echo 'turn the heating down a bit|Lower the temperature|Raise the temperature|Se
 
 The two evaluations measure different tasks. The menu selector chooses an action. The extraction test supplies the relevant fields and checks the exact words that belong to each field.
 
-## Technical report
+## Research preprint
 
-[Menu selection on a microcontroller and field extraction during pretraining](paper/KMINI.pdf) covers the released selector and 13 checkpoints of the ongoing encoder run. At 33.24 billion tokens, the encoder probe averages 46.90% sentence exact match and 71.05 span F1 after adaptation on 350 examples. See the [evaluation guide](docs/evaluation.md) for a worked example and [the report sources](paper/) to recompute the summaries.
+[KMINI: Menu Selection on a Microcontroller and Field Extraction During Pretraining](paper/KMINI.pdf) covers the released selector and 13 checkpoints of the ongoing encoder run. At 33.24 billion tokens, the encoder probe averages 46.90% sentence exact match and 71.05 span F1 after adaptation on 350 examples. See the [evaluation guide](docs/evaluation.md) for a worked example and [the paper sources](paper/) to recompute the summaries.
 
 ## License
 

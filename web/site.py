@@ -15,6 +15,7 @@ import hashlib
 import re
 import shutil
 import urllib.request
+import zipfile
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent
@@ -42,6 +43,12 @@ def publish_paper(out):
     """Build the plot directly from the same two seed columns as Figure 1."""
     for name in ("KMINI.pdf", "checkpoints.csv"):
         shutil.copyfile(ROOT / "paper" / name, out / name)
+    # Keep a flat, source-only archive. BibTeX builds the bibliography from
+    # references.bib and the original ACL style included alongside main.tex.
+    with zipfile.ZipFile(out / "KMINI-source.zip", "w") as archive:
+        for name in ("main.tex", "acl.sty", "acl_natbib.bst", "references.bib", "checkpoints.csv"):
+            archive.writestr(zipfile.ZipInfo(name, date_time=(2026, 12, 26, 0, 0, 0)), (ROOT / "paper" / name).read_bytes(),
+                             compress_type=zipfile.ZIP_DEFLATED)
     with (out / "checkpoints.csv").open(newline="", encoding="utf-8") as file:
         rows = list(csv.DictReader(file))
     points = [(int(r["step"]) // 1000, (float(r["em_1"]) + float(r["em_2"])) / 2)
