@@ -1,4 +1,4 @@
-# KMINI-1 on the ESP8266: third-party libraries and their terms
+# KMINI 2.4M on the ESP8266: third-party libraries and their terms
 
 The firmware image `kmini-1-esp8266.bin` contains statically linked libraries. Its SHA-256 is the first line of [linked.txt](linked.txt). **The Espressif SDK may be used only on ESPRESSIF SYSTEMS ESP8266 hardware.** Keep these notices with the image.
 
@@ -8,7 +8,7 @@ This list covers the third-party parts. The KMINI application code is under the 
 
 The image uses the Arduino Core for ESP8266 and the PROGMEM string functions of newlib (`string_pgmspace.c`) under the [GNU LGPL 2.1](arduino-lgpl-2.1.txt). Files marked "or later" may be used under a later version. Section 6 of the LGPL 2.1 lets you modify the linked program for your own use and reverse engineer it to debug such modifications. The authors of the libraries provide them without warranty, as the licence texts say.
 
-Every release with a firmware image also carries `kmini-1-esp8266-relink.zip`. It holds the sources of the core and of the PROGMEM module, the application objects `main.cpp.o` and `kmini.c.o`, and the build script, so that both libraries can be changed and the image linked again. The sources keep their own notices. The full application source is in `firmware/` and `runtime/` of this repository.
+Every release with a firmware image also carries `kmini-1-esp8266-relink.zip`. It holds the sources of the core and of the PROGMEM module, the application objects `main.cpp.o` and `kmini.c.o`, and the build script, so that both libraries can be changed and the image linked again. The sources keep their own notices. The full application source is in `firmware/` and `runtime/` under `models/kmini-2.4m/`.
 
 ## Parts
 

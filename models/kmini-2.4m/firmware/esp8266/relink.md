@@ -1,4 +1,4 @@
-# KMINI-1 on the ESP8266: linking the firmware again
+# KMINI 2.4M on the ESP8266: linking the firmware again
 
 This package lets you change the Arduino core or the PROGMEM string functions of newlib and build the firmware image with the original application objects. The terms of every library are in [notices/README.md](notices/README.md). The Espressif SDK may be used only on ESP8266 hardware. The model weights are a separate file and are not part of the image. The script does not open a serial port and does not write to a board.
 

@@ -1,4 +1,4 @@
-"""Pretrain the shared encoder or train KMINI-1 on sampled menus."""
+"""Pretrain the shared encoder or train KMINI 2.4M on sampled menus."""
 import argparse
 import json
 from pathlib import Path

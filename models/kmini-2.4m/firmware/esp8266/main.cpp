@@ -1,4 +1,4 @@
-// KMINI-1 on an ESP8266 with 4 MB of flash.
+// KMINI 2.4M on an ESP8266 with 4 MB of flash.
 //
 // The model file sits in flash at 0x100000 and is read a few hundred bytes at a time.
 // UART, 115200 8N1. One request per line:   request|option|option...

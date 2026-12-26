@@ -1,4 +1,4 @@
-/* KMINI-1 runtime: picks one option of a menu for a short English request, or none.
+/* KMINI 2.4M runtime: picks one option of a menu for a short English request, or none.
  *
  * The model file is read through a callback, a few hundred bytes at a time, so it can
  * stay in flash. All working memory is inside km_model; nothing is allocated. */

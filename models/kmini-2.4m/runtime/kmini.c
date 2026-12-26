@@ -1,4 +1,4 @@
-/* KMINI-1 runtime. See kmini.h.
+/* KMINI 2.4M runtime. See kmini.h.
  *
  * Weights are 8-bit integers with one scale per row. A layer's input is turned into
  * 16-bit integers with one scale per vector, the products are summed as integers, and

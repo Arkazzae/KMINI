@@ -1,4 +1,4 @@
-"""KMINI-1, the 2,399,011-parameter student.
+"""KMINI 2.4M, the 2,399,011-parameter student.
 
 Each word gets two hash lookups and the mean of its character 3–5-gram
 vectors. A convolution and one self-attention layer mix the words. Both

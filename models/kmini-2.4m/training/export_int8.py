@@ -172,7 +172,7 @@ def main():
     model = Student()
     model.load_state_dict(state)
     if set(state) != {src for _, src, _ in SECTIONS}:
-        raise ValueError("unexpected KMINI-1 checkpoint layout")
+        raise ValueError("unexpected KMINI 2.4M checkpoint layout")
     if not all(torch.isfinite(t).all() for t in state.values()):
         raise ValueError("non-finite weights")
     model.to("cuda" if torch.cuda.is_available() else "cpu")

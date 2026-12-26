@@ -1,4 +1,4 @@
-# Training KMINI-1
+# Training KMINI 2.4M
 
 These scripts train the 2,399,011-parameter PyTorch model and write `kmini1.bin` for the [C runtime](../runtime/kmini.h). Start with the small example below to check the whole path on a CPU. Use [the two-stage recipe](#two-stage-recipe) to train with both MiniLM teachers.
 
@@ -6,7 +6,7 @@ The code uses a simpler JSONL interface than the research scripts. The original 
 
 ## Small offline example
 
-Run the commands from the repository root. Python 3.12 was used for testing. After installing NumPy and PyTorch, this example runs offline. It learns directly from 32 requests across eight intents and skips both teachers.
+Run the commands below from `models/kmini-2.4m/`. Python 3.12 was used for testing. After installing NumPy and PyTorch, this example runs offline. It learns directly from 32 requests across eight intents and skips both teachers.
 
 ```sh
 python3 -m venv .venv
