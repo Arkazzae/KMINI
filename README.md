@@ -11,6 +11,8 @@ KMINI is a family of small English models for choosing actions and extracting va
 | [KMINI 2.4M](models/kmini-2.4m/) | 2,399,011 | Picks a menu option or declines all of them | [Weights](https://huggingface.co/Arkazzae/KMINI-1) · [ESP8266 firmware](https://github.com/Arkazzae/KMINI/releases) |
 | [KMINI 27.5M](models/kmini-27.5m/) | 27,534,720 | Encodes text for experiments in locating parameter values | Pretraining in progress · no released weights |
 
+[Install KMINI 2.4M on an ESP8266](https://arkazzae.github.io/KMINI/) in Chrome or Edge over USB.
+
 ## Try a model
 
 [KMINI 2.4M](models/kmini-2.4m/README.md#use) runs offline on a computer or an ESP8266. The published files retain the original KMINI-1 identifier. To build the command-line program from the repository root, put the downloaded `kmini1.bin` in the current directory and run

@@ -20,3 +20,6 @@ build/
 /models/*/sources/
 /models/*/checkpoints/
 /models/*/corpus/
+node_modules/
+/site/
+/images/
