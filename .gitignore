@@ -4,3 +4,7 @@ __pycache__/
 .venv/
 build/
 *.bin
+*.pt
+*.safetensors
+*.npy
+/training/data/
