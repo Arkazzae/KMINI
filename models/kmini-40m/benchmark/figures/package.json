@@ -1,0 +1,17 @@
+{
+  "name": "kmini-40m-figures",
+  "version": "0.1.0",
+  "description": "Generate the KMINI 40M banner and evaluation figures",
+  "scripts": {
+    "build": "node hero.js && node plots.js"
+  },
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/inter": "^6.0.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "pngjs": "^7.0.0",
+    "wawoff2": "^2.0.1"
+  }
+}

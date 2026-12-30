@@ -1,0 +1,86 @@
+{
+  "bool_cut": 0.9,
+  "cut": 0.014,
+  "encoder": 1,
+  "files": {
+    "adapter/typed.json": "48681a71deacf58f3e23c8d29db9d6c117288436d9050ed7fd56b6abba8534f6",
+    "adapter/typed.safetensors": "daf117a8933ad65e95b9d8e719f9effefd6dfe1bf059e74fd605777246cc66fe",
+    "binding/choice.json": "20d8946d1030fcc9b3ce1d66776af4024560d98d5ab971a2201eb42441710a5a",
+    "binding/epoch-4.safetensors": "d652d50887b01118a156e8acf4235ef1582dd741a7583ac84c189689cba75bc0",
+    "binding/epoch-5.safetensors": "7778e657257e12385c26a471b63e5988e1bcbb8cce4fea603f83131dbd4ea54a",
+    "binding/epoch-6.safetensors": "9767c223b2f84915cd3934adb5be7e1675cd223b70c7caa0a23a50543180ca4e",
+    "binding/speller.safetensors": "6e1490567b11cc2ef7d5d169f18006b56f251877a2587f71a9c7d75a9e7b8aeb",
+    "binding/verifier.safetensors": "14fc6da9a370c3e99d14bc7ca8515f48d611f1fd70edfb7637a8d47ad7336b56",
+    "editor/choice.json": "270a847461d07940ee3f08184039492894e4515e3f8b33c1975a68fb1c815140",
+    "editor/writer.safetensors": "c98f32aa8dc0adc9936939dfe53643086e8081f9650eba14d70bb89d2a04a789",
+    "examples.json": "4f36a46722b3c60e93f9a2aee9960930adc577f47b8ff7f0f5057be32e23af69",
+    "fusion/choice.json": "38c823efb8e709055814dffe233b7e2ed1e0d069145fc554e0abbbe97e4b04c5",
+    "fusion/judge.safetensors": "ca891cf0a6c32a90cda5db7c2a48be0b523167176d6da7120a30ac0f680d797f",
+    "fusion/reader.safetensors": "7ccec905d1d40f705a58686cd15992553db4e05a1b68985ad51e195e00139aa1",
+    "general/adapter.safetensors": "45709799aa1f8ccdfa00ee06adab2b6596b17480fbafdaa226ab3c7230560eae",
+    "general/choice.json": "b4a30f22afdf4fc299af9f7daacdb486d1b4aeb4daea0c06b6c032bffe00cb7f",
+    "offline/catalog.json": "011bcb2fe991496bbc6a6eda47f12141d47b0f8dccf7819a47a78a21ddeb87bb",
+    "offline/export.json": "b8809640fb157918870053644d15677d211e3ca4bb352bf81375062987a08568",
+    "offline/net.safetensors": "517be93129c264c19bc967f430496e6fbda957b1b4d0958a868e679bcf427a2f",
+    "offline/tokenizer.json": "8094d23fc70733c2e62499c7a1a0a2293b85a910a37b1a9f7896d7efb06361fa",
+    "paired/choice.json": "5694f3a927b40fdf3f2772cef4d456c68ae65cf014a1ac47bf49481e1f5f6462",
+    "paired/paired.safetensors": "7e8140c085595ff66ca06f005f6d648e690db9cc5f8939b411a6e3da6fac735a",
+    "sequence/choice.json": "667194218eb62347dbd0d815ebd5c73d6897793b96f498a94ff0896d0dd9d4eb",
+    "sequence/sequence.safetensors": "b1090a77cc8dac245929580b609eba1e8400f0a2f970bb9548c8dacfd276dc50",
+    "spoken/choice.json": "7bbd14713603a9853a7f7e9315f97b7a31bfd5144fcae81644b2ce3a0aaa8749",
+    "spoken/intent.safetensors": "caa502e14ef86e6893977e4cd14d910419f4e8a350b0460747d11a10793d3e2b",
+    "trial/J34001.safetensors": "47bcab9388b8e434af231e840941bf920c5334b5f6deed46e12478167ea177ce",
+    "trial/M33001.safetensors": "d370bfd8971203d8889aa97fd406e770e0898e29ca5fccaa93b81e0ca56db046",
+    "trial/T_35001.safetensors": "8065f9f861ac6af0b3a36c2f0b67d7400c73de943fbb1228f1994cf6728c217d",
+    "trial/adapter.safetensors": "dac4c4ee6e2586a24834132520aec91b580825df76b7ca38760b5d485004fcf8",
+    "trial/diverse_split.safetensors": "0a8e017b0b17cdbb80578477117aa1c6659a8498388999af1062d39ecedf26ba",
+    "trial/first.safetensors": "eb0456363366fb48ef972f423fd3e5f343ffc65c26f3c6615f7022ce883ebb9c",
+    "trial/gate.safetensors": "b3ba9c21af014ad66a42e08fe512d16b0e586f2187f9f3e1bc4019f5f6f2cb10",
+    "trial/local-36101.safetensors": "bebd8304159d0ddd262040804c288f12785031dafafdf1675dfe32dfc5e2fb57",
+    "trial/selector.safetensors": "2bf7201ff21b3d3aa4055508808a6da4ec78ea289c9fe7258461aa88ff5a5b79",
+    "trial/similar.safetensors": "2b9972c1a12970e8aadf1a6c8cd3e7ff175fa3e8aa02ea0d7ec2eee5ae4ef2db",
+    "trial/switch-36001.safetensors": "f2c8cc1ce6cf48c84e2841b51a184c94f40099aeae279304825360e4fe1ff119",
+    "trial/writer18.safetensors": "7664837c765391b8ee345bdc72f7d7725a205c294367148141e2a3b6d2b2f778"
+  },
+  "gate_cut": [
+    -1000000.0,
+    -6.5
+  ],
+  "local_seed": 36101,
+  "model": "v36.1_36101",
+  "neural": 39996333,
+  "permissions": {
+    "cut": 0.04,
+    "margin": 100.0,
+    "restore": 100.0
+  },
+  "policy": {
+    "coeff": [
+      [
+        5.8675525408929206,
+        0.29424195098687406
+      ],
+      [
+        6.989040178111617,
+        0.2508194445235385
+      ],
+      [
+        4.454391305016285,
+        0.4979943272499024
+      ]
+    ],
+    "threshold": 0.6
+  },
+  "reader_cut": 0.65,
+  "research_only": true,
+  "route_cut": 1.0,
+  "seed": 36001,
+  "storage": "FP32",
+  "total": 39996339,
+  "variant": "KMINI-40M-v36.1",
+  "view": {
+    "cut": 0.0,
+    "margin": 0.1,
+    "restore": -100.0
+  }
+}

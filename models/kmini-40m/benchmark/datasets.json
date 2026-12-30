@@ -1,0 +1,67 @@
+{
+  "bfcl_v3": {
+    "dataset": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+    "files": {
+      "BFCL_v3_exec_multiple.json": {
+        "sha256": "180ccd36814856574a2a488e026ace22ef2631fe17f404a8a4168ceffaab4cb6",
+        "size": 82066
+      },
+      "BFCL_v3_exec_simple.json": {
+        "sha256": "120eb383a8ec801b47e56d7337b61158944ae35b935c86e8d846948fa27215f6",
+        "size": 87953
+      },
+      "BFCL_v3_irrelevance.json": {
+        "sha256": "975f51c51f688649fd190078efd87081241e0a326f9114a2ea3c1ca2440d8690",
+        "size": 160114
+      },
+      "BFCL_v3_live_irrelevance.json": {
+        "sha256": "0d259e1c3ab6ba06c2a51911e2f49ecaa2eac3723a4a14f183a7687955e61338",
+        "size": 2202715
+      },
+      "BFCL_v3_live_multiple.json": {
+        "sha256": "af2520ac5bb0b05aa9b8abe14a79b87198e5a3137a707d4f5633c792330f0cee",
+        "size": 3891342
+      },
+      "BFCL_v3_live_simple.json": {
+        "sha256": "b398743e6c0dfd2a87cee97a3bc1b9b90b81edc228c3153a820a93b51186fc00",
+        "size": 260128
+      },
+      "BFCL_v3_multiple.json": {
+        "sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+        "size": 316583
+      },
+      "BFCL_v3_simple.json": {
+        "sha256": "fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158",
+        "size": 280474
+      },
+      "possible_answer/BFCL_v3_live_multiple.json": {
+        "sha256": "97e90d59c5bd76c55a2920ce93e5566e9046307d3f558578f085f9d3a56c3084",
+        "size": 199668
+      },
+      "possible_answer/BFCL_v3_live_simple.json": {
+        "sha256": "4a1988780cdd8a723967587614cb84a9f53aa5d6fd37f83c78a0dd7acc2f3d15",
+        "size": 46971
+      },
+      "possible_answer/BFCL_v3_multiple.json": {
+        "sha256": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047",
+        "size": 32254
+      },
+      "possible_answer/BFCL_v3_simple.json": {
+        "sha256": "2911a2bc00df82c4f999ffa64fedb0164cb88e96212ffa5972087eb91fd496ee",
+        "size": 60809
+      }
+    },
+    "input_sha256": "3cdb128336524df5fff6141b9c88e138da22fc76b47a5f792ab2319c8ff63901",
+    "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+  },
+  "mobile": {
+    "dataset": "google/mobile-actions",
+    "files": {
+      "dataset.jsonl": {
+        "sha256": "91d251ee958cfd295af6c4504c236a3a1ad19517de240c3bc680bacfcbf7e7d9"
+      }
+    },
+    "input_sha256": "6edd781b1f5baac3900e5451702f25ad279720e363b2096c5baed8c3418a6520",
+    "revision": "e920309bc2acbc2e99a5e3201cf37df2b9fd9151"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "epoch": 3,
+  "locked": 1798491950.6122193,
+  "plan": "351aa04dc19575a8866c885ee0db4d95401b882f6054d1ff02974d19efc86dcc",
+  "seal": "673838b6a91db5fe4bb42f214b6a17b39a5f090b8c7219d095b6bcb863fc9649",
+  "source": {
+    "adapter": "daf117a8933ad65e95b9d8e719f9effefd6dfe1bf059e74fd605777246cc66fe",
+    "base": "517be93129c264c19bc967f430496e6fbda957b1b4d0958a868e679bcf427a2f",
+    "code": "e80b8c0e6a02e75b2d61d4e0f3363e6d0b62416299f94ec64ab116b2d00ed44b",
+    "tokenizer": "8094d23fc70733c2e62499c7a1a0a2293b85a910a37b1a9f7896d7efb06361fa"
+  },
+  "threshold": -4.0,
+  "validation": "127504c89227744eb6272f509bd68d92ff9d9e82b17af884526409edd6e5a02b",
+  "weights": "45709799aa1f8ccdfa00ee06adab2b6596b17480fbafdaa226ab3c7230560eae"
+}

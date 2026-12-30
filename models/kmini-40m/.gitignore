@@ -1,0 +1,5 @@
+/benchmark/cache/
+/benchmark/figures/*.png
+/replay/
+.cache/
+*.partial

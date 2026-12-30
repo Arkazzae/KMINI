@@ -6,7 +6,7 @@ KMINI 27.5M is a bidirectional English encoder. It maps each token to a 384-dime
 
 For example, given `Book a table for six in London` and the description `number of people`, the target is `six`. For `city`, it is `London`. For `restaurant name`, the correct answer is empty.
 
-**Status** · Pretraining is in progress. This folder contains the training code and evaluation procedures. There are no released weights, firmware or complete tool router for this size.
+**Status** · Pretraining is complete. [KMINI 40M](../kmini-40m/) includes this encoder. This folder documents pretraining and the interim extraction experiments. There is no separate 27.5M release.
 
 | Component | Configuration |
 |---|---|

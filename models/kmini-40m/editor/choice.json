@@ -1,0 +1,33 @@
+{
+  "advance": true,
+  "bias": 2.0,
+  "blend": 0.0,
+  "epoch": 3,
+  "force": false,
+  "locked": 1798497848.5083032,
+  "margin": 0.0,
+  "mirror": true,
+  "mix": 0.35,
+  "parent": {
+    "bfcl4": "e636bae9ad05bc470649369072e92ea397266ffbdbdcda0030b78475d8cf5d1e",
+    "new_guard": "b888925f89ea49e3b6be7518b12ebb7e836624ff6fc3690c6b4648684e5d83f4",
+    "v15": "3c006190ea933dc93e663f08efeb7c064fb58c7e34edba2d6f4412e7a01712eb",
+    "v151": "9322a97d3be02b319b806856225754d1d4e24101e86b28eae5ba199e08e93dac",
+    "v152": "9b106b57be40cc17cfb8427e830edf8d1a6015e7dcd4818e3fc96d58c5b09ee8"
+  },
+  "plan": "6375e15cd83d729f9c20916e651890a805d2d130e99785af1d56dd82c64286fb",
+  "seal": "832f889c06e27b61545030737eafd5613b84ec93d36c3eeecbc4d5b804349321",
+  "second": null,
+  "source": {
+    "adapter": "daf117a8933ad65e95b9d8e719f9effefd6dfe1bf059e74fd605777246cc66fe",
+    "base": "517be93129c264c19bc967f430496e6fbda957b1b4d0958a868e679bcf427a2f",
+    "choice": "b4a30f22afdf4fc299af9f7daacdb486d1b4aeb4daea0c06b6c032bffe00cb7f",
+    "code": "e80b8c0e6a02e75b2d61d4e0f3363e6d0b62416299f94ec64ab116b2d00ed44b",
+    "cut": -4.0,
+    "draft": "45709799aa1f8ccdfa00ee06adab2b6596b17480fbafdaa226ab3c7230560eae",
+    "tokenizer": "8094d23fc70733c2e62499c7a1a0a2293b85a910a37b1a9f7896d7efb06361fa"
+  },
+  "threshold": -3,
+  "validation": "cb28fe0f007f0313f1b3451c65afcf3d632c005ca13da05f185acf89119b84cd",
+  "weights": "c98f32aa8dc0adc9936939dfe53643086e8081f9650eba14d70bb89d2a04a789"
+}

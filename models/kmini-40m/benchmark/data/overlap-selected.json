@@ -1,0 +1,44 @@
+{
+  "archives_by_sha256": {
+    "0e6e6f1f52a6e20e0e6b84f063d480c0b887882a5bf05d32ea2e0b727616da1b": 5707,
+    "45f7df6f0236e7f6f5be3235439f3a2f9806f650153be6494085f5259306e947": 7995,
+    "6712dc1c1fd0fa5a44a1125677698ef63406c859dc1bf19ec993aad9e638f266": 32878,
+    "a84f95f0f8f6338f794547cc54cfb3c2a425aa90f3a29a29840e325c79acf5a7": 12521,
+    "b1afcba244c4f2a82a05e163f19ac1234a54e06513f602aababe6cec026d2274": 5834,
+    "eaa0f59c603e3743fc4ded1db72aec3f872254a82b5e575a2fdbd4c0cb8d5d76": 12942,
+    "eed274545c0c885dd204a24faa543b3dad861d5b513f765d758e34f4fc5971cc": 36807
+  },
+  "tests": {
+    "bfcl_v3/call": {
+      "normalized": 0,
+      "numbers_masked": 2,
+      "requests": 2061,
+      "verbatim": 0
+    },
+    "bfcl_v3/live_call": {
+      "normalized": 0,
+      "numbers_masked": 2,
+      "requests": 1311,
+      "verbatim": 0
+    },
+    "bfcl_v3/live_no_call": {
+      "normalized": 0,
+      "numbers_masked": 0,
+      "requests": 882,
+      "verbatim": 0
+    },
+    "bfcl_v3/no_call": {
+      "normalized": 0,
+      "numbers_masked": 0,
+      "requests": 1122,
+      "verbatim": 0
+    },
+    "mobile/call": {
+      "normalized": 0,
+      "numbers_masked": 0,
+      "requests": 640,
+      "verbatim": 0
+    }
+  },
+  "unicode": "15.0.0"
+}

@@ -1,0 +1,177 @@
+[
+  {
+    "name": "compute_average",
+    "description": "Compute the arithmetic mean of the values.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Numbers to average"
+        },
+        "precision": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "values"
+      ]
+    }
+  },
+  {
+    "name": "calculate_volume",
+    "description": "Calculate the volume of a cylinder from the height and radius.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "height": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "detailed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "height",
+        "radius"
+      ]
+    }
+  },
+  {
+    "name": "send_message",
+    "description": "Send a text message to a contact.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "recipient": {
+          "type": "string",
+          "description": "The person receiving the message"
+        },
+        "message": {
+          "type": "string",
+          "description": "Text to send"
+        }
+      },
+      "required": [
+        "recipient",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "get_local_time",
+    "description": "Get the current time on this device.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "estimate_fare",
+    "description": "Estimate the cost of a trip from a pickup point to a destination.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "trip": {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "type": "string"
+            },
+            "destination": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "origin",
+            "destination"
+          ]
+        },
+        "vehicle": {
+          "type": "string",
+          "enum": [
+            "car",
+            "van",
+            "bus"
+          ]
+        }
+      },
+      "required": [
+        "trip"
+      ]
+    }
+  },
+  {
+    "name": "find_book",
+    "description": "Search for a book by title or author.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "lookup_rates",
+    "description": "Give an exchange quote between currencies.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "description": "Amount to exchange"
+        },
+        "from_currency": {
+          "type": "string",
+          "description": "Source three letter currency code"
+        },
+        "to_currency": {
+          "type": "string",
+          "description": "Target three letter currency code"
+        }
+      },
+      "required": [
+        "amount",
+        "from_currency",
+        "to_currency"
+      ]
+    }
+  },
+  {
+    "name": "reserve_visit",
+    "description": "Reserve a visit to a city for a specified date.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "description": "Destination city"
+        },
+        "date": {
+          "type": "string",
+          "description": "Calendar date in YYYY-MM-DD format"
+        }
+      },
+      "required": [
+        "city",
+        "date"
+      ]
+    }
+  }
+]

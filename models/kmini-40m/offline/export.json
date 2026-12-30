@@ -1,0 +1,11 @@
+{
+  "choice": "92cba1dc4d5372b6619f090d50437fdb59f850ce10f9ba191848a0f31bba9fa4",
+  "dev": 2823,
+  "files": {
+    "catalog.json": "011bcb2fe991496bbc6a6eda47f12141d47b0f8dccf7819a47a78a21ddeb87bb",
+    "net.safetensors": "517be93129c264c19bc967f430496e6fbda957b1b4d0958a868e679bcf427a2f",
+    "tokenizer.json": "8094d23fc70733c2e62499c7a1a0a2293b85a910a37b1a9f7896d7efb06361fa"
+  },
+  "seed": 2,
+  "tag": "whole"
+}
