@@ -28,33 +28,51 @@ datasets:
 
 [Download ZIP](https://github.com/Arkazzae/KMINI/releases/download/kmini-40m-v0.1.0/KMINI-40M-v0.1.0.zip) · [Hugging Face](https://huggingface.co/Arkazzae/KMINI-40M) · [GitHub](https://github.com/Arkazzae/KMINI/tree/main/models/kmini-40m) · [Paper](https://github.com/Arkazzae/KMINI/blob/main/models/kmini-40m/paper/KMINI-40M.pdf) · [Reproduce the scores](https://github.com/Arkazzae/KMINI/tree/main/models/kmini-40m/benchmark)
 
-**Offline function calling on a CPU.** Give KMINI an English request and a catalog of functions. It returns one proposed JSON call with typed arguments, or `null` when it abstains. The console never executes the proposal.
+**Turn an English request into a JSON function call on your CPU.** Supply your app’s function definitions with each request. KMINI picks a function and fills in its arguments, or returns `null`. The model runs offline with 160 MB of weights.
 
-> Calculate the average of 42 and 57.
+[Run it locally](#run-it) · [Use your own functions](USAGE.md) · [Compare CPU models](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools) · [KMINI collection](https://huggingface.co/collections/Arkazzae/kmini-6b353faa421cdd0b89d0387b)
 
-~~~json
-{"name":"compute_average","arguments":{"values":[42,57]}}
-~~~
+## One request, two APIs
+
+We asked for a fare estimate twice. Between requests, we changed the name and argument structure of one function in the eight-function catalog. The same model produced both calls.
+
+![How much would a van from Paddington to Heathrow cost? The first catalog gives estimate_fare with trip.origin, trip.destination and vehicle. The second gives get_ride_quote with pickup, destination and vehicle.](catalogs.png)
+
+[Run the example](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/catalog_demo.py) · [Copy the JSON](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/catalog_demo.json)
+
+## Choosing the right function on BFCL Live
+
+KMINI 40M returned **92 more correct calls** than the full [Needle 3](https://huggingface.co/Cactus-Compute/needle3) (121M) on the [BFCL Live](https://gorilla.cs.berkeley.edu/blogs/12_bfcl_v2_live.html) single-call subset. KMINI matched the function and arguments on 494 of 1,311 requests (37.7%), compared with 402 (30.7%) for Needle 3.
+
+**90 of those 92 extra matches came from requests with multiple functions to choose from.** On those 1,053 requests, KMINI matched 392 calls and Needle 3 matched 302. With only one function available, the counts were 102 and 100.
+
+![Complete calls and correct abstentions on CPU, comparing KMINI 40M with Needle 2 and the 6-layer, 7-layer and full versions of Needle 3.](compact.png)
+
+Across the broader BFCL v3 subset, KMINI returned **940 complete calls** covering [473 distinct function names](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/data/names.csv). Against [Needle 2](https://huggingface.co/Cactus-Compute/needle2) (45M), that is **83 more correct calls**. KMINI also made **198 more correct abstentions**. The full Needle 3 led on abstentions, and both Needle 2 and the full Needle 3 led on Mobile Actions.
+
+We ran the CPU comparison on public inputs with a local scorer. The 33M and 50M rows are the closest exports of the same Needle 3 checkpoint on either side of 40M. These results cover selected tasks and have no official leaderboard rank.
+
+[Exact counts and code](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools) · [Paired outcomes](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/data/paired.csv) · [Checks and limitations](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools#protocol-and-limits)
 
 ## Google Mobile Actions, from 40M to 1.35B
 
-KMINI got **361 of 640 calls** right (56.4%). Salesforce xLAM-1b-fc-r, the largest model we tested, got **401** (62.7%). KMINI finished 6.25 percentage points behind xLAM with **97% fewer parameters**.
+KMINI matched **361 of 640 calls** (56.4%). Salesforce xLAM-1b-fc-r, the largest model in the comparison, got **401** (62.7%). KMINI finished 6.25 percentage points behind xLAM with **97% fewer parameters**.
 
 ![Full-call accuracy against parameter count for nine models on 640 Google Mobile Actions requests. The table below lists every result.](accuracy-by-size.png)
 
-**KMINI got [115 calls right that xLAM missed](benchmark/paired.csv)**. xLAM got 155 right that KMINI missed. Both matched 246 calls and missed 124.
+**KMINI matched [115 calls that xLAM missed](benchmark/paired.csv)**. xLAM got 155 right that KMINI missed. Both matched 246 calls and missed 124.
 
 Against Hammer 2.1 (494M), KMINI matched 86 more Mobile Actions calls (361 vs. 275). Hammer led on the broader BFCL call test (1,249 vs. 940).
 
-## BFCL Live
+## BFCL Live against larger models
 
 KMINI correctly abstained on **655 of 882 requests** where none of the tools applied. That is 89 more than xLAM. On the 1,311 requests requiring a call, xLAM led with 747 complete matches to KMINI’s 494.
 
 ![BFCL Live comparison of complete calls and correct abstentions. Percentages use different denominators.](bfcl-live.png)
 
-### All results
+### Results for KMINI and eight larger models
 
-KMINI Project ran all nine models with the same requests, starting tool catalogs and local scoring rules. A call needs the right function **and** all its arguments. Parse errors and rejected inputs count as misses, including on no-call tasks. Live is a subset of the BFCL v3 rows. Percentages below use separate denominators.
+These nine systems used the same requests, starting tool catalogs and local scoring rules as the CPU comparison. A call needs the right function **and** all its arguments. Parse errors and rejected inputs count as misses, including on no-call tasks. Live is a subset of the BFCL v3 rows. Percentages below use separate denominators.
 
 | Model | Size | Mobile calls | BFCL calls | BFCL abstain | Live calls | Live abstain |
 |---|---:|---:|---:|---:|---:|---:|
@@ -71,7 +89,7 @@ KMINI Project ran all nine models with the same requests, starting tool catalogs
 
 **How to read the comparison.** [BFCL Live](https://gorilla.cs.berkeley.edu/blogs/12_bfcl_v2_live.html) includes user contributions. The table also covers a broader [BFCL v3 subset](https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/tree/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda) and the single-call portion of [Google Mobile Actions](https://huggingface.co/datasets/google/mobile-actions/tree/e920309bc2acbc2e99a5e3201cf37df2b9fd9151). For execution tasks, the scorer compares arguments without running the function. Mobile Actions excludes 321 multi-call requests. No model received the developer message with the clock. The local BFCL results have no official leaderboard rank.
 
-Each system uses its own input format and parser. KMINI uses FP32 weights on CPU. The other systems use greedy decoding in BF16 on GPU. The SmolLM2 row is a community fine-tune with frequent output-format failures. Parameter counts do not measure speed or memory. We used these datasets during development. Training overlap cannot be ruled out.
+Each system uses its own input format and parser. KMINI uses FP32 weights on CPU. The eight larger systems in this table use greedy decoding in BF16 on GPU. The SmolLM2 row is a community fine-tune with frequent output-format failures. Parameter counts do not measure speed or memory. We used these datasets during development. Training overlap cannot be ruled out.
 
 [Exact counts](benchmark/scores.csv) · [Paired outcomes](benchmark/paired.csv) · [Model revisions and per-request flags](https://github.com/Arkazzae/KMINI/tree/main/models/kmini-40m/benchmark/data) · [Protocol and limitations](benchmark/README.md)
 
@@ -89,7 +107,7 @@ From the directory containing `console.py`, use Python 3.12. This release has a 
 ~~~sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
-.venv/bin/python -I -B console.py --raw --text "Calculate the average of 42 and 57."
+.venv/bin/python -I -B console.py --raw --text "How much would a van from Paddington to Heathrow cost?"
 ~~~
 
 For Python integration, use a dedicated interpreter with this directory on the import path.

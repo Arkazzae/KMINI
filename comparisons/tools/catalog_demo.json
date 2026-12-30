@@ -1,0 +1,29 @@
+{
+  "request": "How much would a van from Paddington to Heathrow cost?",
+  "catalogs": [
+    {
+      "size": 8,
+      "proposal": {
+        "name": "estimate_fare",
+        "arguments": {
+          "trip": {
+            "origin": "Paddington",
+            "destination": "Heathrow"
+          },
+          "vehicle": "van"
+        }
+      }
+    },
+    {
+      "size": 8,
+      "proposal": {
+        "name": "get_ride_quote",
+        "arguments": {
+          "vehicle": "van",
+          "destination": "Heathrow",
+          "pickup": "Paddington"
+        }
+      }
+    }
+  ]
+}

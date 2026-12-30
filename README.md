@@ -5,7 +5,7 @@
 
 # KMINI
 
-[2.4M USB installer](https://arkazzae.github.io/KMINI/) · [Both models on Hugging Face](https://huggingface.co/collections/Arkazzae/kmini-6b353faa421cdd0b89d0387b) · [40M ZIP](https://github.com/Arkazzae/KMINI/releases/tag/kmini-40m-v0.1.0) · [Benchmarks](models/kmini-40m/benchmark/) · [Papers](#papers)
+[2.4M USB installer](https://arkazzae.github.io/KMINI/) · [Both models on Hugging Face](https://huggingface.co/collections/Arkazzae/kmini-6b353faa421cdd0b89d0387b) · [40M ZIP](https://github.com/Arkazzae/KMINI/releases/tag/kmini-40m-v0.1.0) · [Benchmarks](comparisons/) · [Papers](#papers)
 
 KMINI is a family of small English models for choosing actions and extracting values from requests. The ESP8266 model selects a label. The 40M model runs on a CPU and writes the arguments for one function.
 
@@ -19,19 +19,31 @@ KMINI is a family of small English models for choosing actions and extracting va
 
 ### KMINI 40M on CPU
 
+Supply your app’s function definitions with each request. When the API changes, pass the new schema to the same model. [See one request with two different APIs](comparisons/tools/#what-changes-with-the-api).
+
 Download and extract the [complete ZIP](https://github.com/Arkazzae/KMINI/releases/download/kmini-40m-v0.1.0/KMINI-40M-v0.1.0.zip). In the extracted directory, run the commands below. The console only displays a proposed call.
 
 ~~~sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
-.venv/bin/python -I -B console.py --raw --text "Calculate the average of 42 and 57."
+.venv/bin/python -I -B console.py --raw --text "How much would a van from Paddington to Heathrow cost?"
 ~~~
 
 ~~~json
-{"name":"compute_average","arguments":{"values":[42,57]}}
+{
+  "name": "estimate_fare",
+  "arguments": {
+    "trip": {"origin": "Paddington", "destination": "Heathrow"},
+    "vehicle": "van"
+  }
+}
 ~~~
 
-See [the model card](models/kmini-40m/) for end-to-end results, [the usage guide](models/kmini-40m/USAGE.md) for your own tools and [the evaluation package](models/kmini-40m/benchmark/) for public inputs and scoring. Review the function, arguments and user intent before any dispatch.
+On **1,311 BFCL Live requests requiring one call**, KMINI matched the function and arguments 494 times. The full 121M Needle 3 matched 402. Of the 92 extra matches, **90 came from requests with multiple functions to choose from**. Needle 3 led on correct abstentions and Google Mobile Actions. [Check the local scoring method, exact counts and model revisions](comparisons/tools/).
+
+[![KMINI 40M and Needle on BFCL v3 and Google Mobile Actions, measured on CPU.](comparisons/tools/compact.png)](comparisons/tools/)
+
+[Model card](models/kmini-40m/) · [Use your own tools](models/kmini-40m/USAGE.md) · [Larger models](models/kmini-40m/benchmark/)
 
 ### KMINI 2.4M on ESP8266 or CPU
 

@@ -1,0 +1,66 @@
+id,model,parameters,dataset,split,correct,total,percent
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,call,940,2061,45.61
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,no_call,831,1122,74.06
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,live_call,494,1311,37.68
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,live_no_call,655,882,74.26
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,category_simple,239,400,59.75
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,category_multiple,119,200,59.50
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,category_exec_simple,60,100,60.00
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,category_exec_multiple,28,50,56.00
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,category_live_simple,102,258,39.53
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,category_live_multiple,392,1053,37.23
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,category_irrelevance,176,240,73.33
+kmini,Arkazzae/KMINI-40M,39996339,bfcl_v3,category_live_irrelevance,655,882,74.26
+kmini,Arkazzae/KMINI-40M,39996339,mobile,call,361,640,56.41
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,call,241,2061,11.69
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,no_call,447,1122,39.84
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,live_call,107,1311,8.16
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,live_no_call,378,882,42.86
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,category_simple,77,400,19.25
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,category_multiple,20,200,10.00
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,category_exec_simple,28,100,28.00
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,category_exec_multiple,9,50,18.00
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,category_live_simple,38,258,14.73
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,category_live_multiple,69,1053,6.55
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,category_irrelevance,69,240,28.75
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,bfcl_v3,category_live_irrelevance,378,882,42.86
+n3-6,Cactus-Compute/needle3 (6 layers),33047733,mobile,call,196,640,30.62
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,call,857,2061,41.58
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,no_call,633,1122,56.42
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,live_call,393,1311,29.98
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,live_no_call,472,882,53.51
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,category_simple,255,400,63.75
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,category_multiple,115,200,57.50
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,category_exec_simple,62,100,62.00
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,category_exec_multiple,32,50,64.00
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,category_live_simple,96,258,37.21
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,category_live_multiple,297,1053,28.21
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,category_irrelevance,161,240,67.08
+n2,Cactus-Compute/needle2,45000000,bfcl_v3,category_live_irrelevance,472,882,53.51
+n2,Cactus-Compute/needle2,45000000,mobile,call,480,640,75.00
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,call,330,2061,16.01
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,no_call,354,1122,31.55
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,live_call,139,1311,10.60
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,live_no_call,289,882,32.77
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,category_simple,106,400,26.50
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,category_multiple,41,200,20.50
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,category_exec_simple,35,100,35.00
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,category_exec_multiple,9,50,18.00
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,category_live_simple,48,258,18.60
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,category_live_multiple,91,1053,8.64
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,category_irrelevance,65,240,27.08
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,bfcl_v3,category_live_irrelevance,289,882,32.77
+n3-7,Cactus-Compute/needle3 (7 layers),50287525,mobile,call,241,640,37.66
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,call,882,2061,42.79
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,no_call,959,1122,85.47
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,live_call,402,1311,30.66
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,live_no_call,777,882,88.10
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,category_simple,252,400,63.00
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,category_multiple,128,200,64.00
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,category_exec_simple,67,100,67.00
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,category_exec_multiple,33,50,66.00
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,category_live_simple,100,258,38.76
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,category_live_multiple,302,1053,28.68
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,category_irrelevance,182,240,75.83
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,bfcl_v3,category_live_irrelevance,777,882,88.10
+n3-20,Cactus-Compute/needle3 (20 layers),121021910,mobile,call,485,640,75.78
