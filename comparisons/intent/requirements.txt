@@ -1,0 +1,9 @@
+huggingface-hub==2.9.0
+model2vec==0.13.0
+model2vec-rs==0.6.1
+numpy==2.6.0
+safetensors==0.8.0
+sentence-transformers==6.3.0
+tokenizers==0.23.3
+torch==2.16.0
+transformers==5.27.1

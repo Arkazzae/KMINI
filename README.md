@@ -5,13 +5,13 @@
 
 # KMINI
 
-[2.4M USB installer](https://arkazzae.github.io/KMINI/) · [40M weights](https://huggingface.co/Arkazzae/KMINI-40M) · [40M ZIP](https://github.com/Arkazzae/KMINI/releases/tag/kmini-40m-v0.1.0) · [Benchmarks](models/kmini-40m/benchmark/) · [Papers](#papers)
+[2.4M USB installer](https://arkazzae.github.io/KMINI/) · [Both models on Hugging Face](https://huggingface.co/collections/Arkazzae/kmini-6b353faa421cdd0b89d0387b) · [40M ZIP](https://github.com/Arkazzae/KMINI/releases/tag/kmini-40m-v0.1.0) · [Benchmarks](models/kmini-40m/benchmark/) · [Papers](#papers)
 
 KMINI is a family of small English models for choosing actions and extracting values from requests. The ESP8266 model selects a label. The 40M model runs on a CPU and writes the arguments for one function.
 
 | Model | Parameters | What it does | Status |
 |---|---:|---|---|
-| [KMINI 2.4M](models/kmini-2.4m/) | 2,399,011 | Picks a menu option or declines all of them | [Weights](https://huggingface.co/Arkazzae/KMINI-1) · [ESP8266 firmware](https://github.com/Arkazzae/KMINI/releases) |
+| [KMINI 2.4M](models/kmini-2.4m/) | 2,399,011 | Picks a menu option or declines all of them | [Weights](https://huggingface.co/Arkazzae/KMINI-2.4M) · [ESP8266 firmware](https://github.com/Arkazzae/KMINI/releases) |
 | [KMINI 27.5M](models/kmini-27.5m/) | 27,534,720 | Encodes text for experiments in locating parameter values | Encoder used in KMINI 40M |
 | [KMINI 40M](models/kmini-40m/) | 39,996,339 | Proposes one JSON call with arguments or abstains | [Research preview](https://huggingface.co/Arkazzae/KMINI-40M) · [CPU bundle](https://github.com/Arkazzae/KMINI/releases/download/kmini-40m-v0.1.0/KMINI-40M-v0.1.0.zip) |
 
@@ -43,6 +43,8 @@ To run KMINI 2.4M on an ESP8266EX with 4 MiB of flash and a 26 MHz crystal, open
 cc -O2 -o kmini models/kmini-2.4m/runtime/host.c models/kmini-2.4m/runtime/kmini.c -lm
 echo 'turn the heating down a bit|Lower the temperature|Raise the temperature|Set a timer' | ./kmini kmini1.bin
 ```
+
+On [1,021 customer requests from HINT3](comparisons/intent/), the released INT8 file picked the right label 516 times. MiniLM-L6 picked it 514 times and Potion Base 2M picked it 417 times. This desktop comparison measures the first choice on menus of 20 to 55 labels. The firmware accepts up to 32.
 
 ## Train and evaluate
 

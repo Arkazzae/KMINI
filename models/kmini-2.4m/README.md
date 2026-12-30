@@ -1,10 +1,10 @@
 # KMINI 2.4M
 
-[USB installer](https://arkazzae.github.io/KMINI/) · [C and serial API](../../docs/runtime.md) · [Evaluation guide](../../docs/evaluation.md) · [Paper](../../paper/KMINI.pdf)
+[USB installer](https://arkazzae.github.io/KMINI/) · [C and serial API](../../docs/runtime.md) · [HINT3 comparison](../../comparisons/intent/) · [Evaluation guide](../../docs/evaluation.md) · [Paper](../../paper/KMINI.pdf)
 
 KMINI 2.4M is an English menu selector. It has 2,399,011 parameters in a 2.5 MB file at 8 bits per weight, and answers in about a second on an ESP8266 with 4 MB of flash.
 
-> **Preview.** Earlier releases use the name KMINI-1. The weights are on Hugging Face as [Arkazzae/KMINI-1](https://huggingface.co/Arkazzae/KMINI-1). The firmware for the ESP8266 is in [Releases](https://github.com/Arkazzae/KMINI/releases).
+> **Preview.** Earlier releases use the name KMINI-1. The weights are on Hugging Face as [Arkazzae/KMINI-2.4M](https://huggingface.co/Arkazzae/KMINI-2.4M). The firmware for the ESP8266 is in [Releases](https://github.com/Arkazzae/KMINI/releases).
 
 <p align="center">
   <img src="benchmarks.png" width="100%" alt="KMINI 2.4M benchmarks. Decision accuracy: the 33M teacher cross-encoder 90.7%, KMINI 2.4M 87.4%, all-MiniLM-L6-v2 (22.7M) 85.6%, potion-base-8M (7.6M) 82.8%, potion-base-2M (1.9M) 78.9%. Top-1 accuracy on three HINT3 chatbots, for KMINI 2.4M, MiniLM-L6 and potion-2M: curekart 53.8%, 54.9%, 43.4%; powerplay11 47.5%, 49.2%, 41.4%; sofmattress 48.9%, 43.5%, 35.6%.">
@@ -37,6 +37,14 @@ A second half of the test, 16,218 menus, was kept unread until this release. On 
 With a threshold of 0.78 the model acts on 3% of the menus where nothing fits, and still answers 76% of the requests that have a right option.
 
 On HINT3, real chatbot queries with 20 to 55 options per menu and no part in training, it picks the right option 48% to 54% of the time, measured in Python because the C runtime takes at most 32 options. That is level with `all-MiniLM-L6-v2`, a sentence embedder ten times its size.
+
+### Released INT8 weights on HINT3
+
+We also replayed all 1,021 in-scope test requests with the released file. The desktop C runtime picked the correct intent on 516 requests, compared with 417 for Potion Base 2M, 493 for Potion Base 8M and 514 for MiniLM-L6. The 55-label test uses a larger temporary desktop array. Board firmware still accepts at most 32 labels.
+
+[![HINT3 menu ranking with the released weights and four frozen embedding models](../../comparisons/intent/hint3.png)](../../comparisons/intent/)
+
+[Protocol, scores and reproduction script](../../comparisons/intent/)
 
 ## On an ESP8266
 
