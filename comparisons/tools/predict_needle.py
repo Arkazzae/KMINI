@@ -1,4 +1,4 @@
-"""Run one Needle 3 export on the original unlabeled inputs, without tool execution."""
+"""Run one Needle 3 export on verified unlabeled inputs, without tool execution."""
 
 import argparse
 import importlib.metadata
@@ -10,8 +10,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "models/kmini-40m/benchmark"))
-import suite
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from with_time import suite, validate_inputs
 
 # Count the checkpoint arrays selected by the publisher's rung(), before quantization.
 # The untouched 20-layer reference uses the publisher’s total_parameters from config.json.
@@ -69,17 +69,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--layers", type=int, choices=EXPORTS, required=True)
     ap.add_argument("--normalize-types", action="store_true")
+    ap.add_argument("--with-time", action="store_true")
     for name in ("weights", "input", "out"):
         ap.add_argument("--" + name, type=Path, required=True)
     args = ap.parse_args()
     assert not args.out.exists()
+    if args.with_time and args.normalize_types:
+        ap.error("Use the original tool schemas for the clock comparison")
     params, expected = EXPORTS[args.layers]
     assert suite.file_hash(args.weights) == expected
     cases = json.loads(args.input.read_bytes())
-    assert set(cases) == set(suite.MANIFEST)
-    for dataset, rows in cases.items():
-        assert suite.digest(rows) == suite.MANIFEST[dataset]["input_sha256"]
-        assert all(set(r) == {"text", "tools"} for r in rows)
+    validate_inputs(cases, args.with_time)
 
     os.environ.update(
         CACTUS_TELEMETRY="0", DO_NOT_TRACK="1", CACTUS_NEEDLE_WEIGHTS=str(args.weights.resolve())
@@ -108,6 +108,8 @@ def main():
         },
         "results": {},
     }
+    if args.with_time:
+        obj["metadata"]["clock"] = "dataset timestamp and weekday in user text"
     started = time.monotonic()
     for dataset, rows in cases.items():
         output, suppressed, errors = [], [], Counter()

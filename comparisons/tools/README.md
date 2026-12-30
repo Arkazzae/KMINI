@@ -1,10 +1,10 @@
-# Function calling on CPU
+# Function calling with a catalog supplied at runtime
 
-[KMINI 40M](../../models/kmini-40m/) · [Scores](data/scores.csv) · [Paired outcomes](data/paired.csv) · [Response types](data/responses.csv) · [Distinct function names](data/names.csv) · [Reproduction steps](#reproduce-the-comparison)
+[KMINI 40M](../../models/kmini-40m/) · [BFCL v3](#bfcl-v3) · [Google Mobile Actions](#google-mobile-actions) · [Reproduce the scores](REPRODUCE.md) · [Technical appendix](APPENDIX.md)
 
-We tested systems that accept a list of function definitions at inference time. Each system receives the same request and tool schemas. A correct call needs the right function **and** accepted arguments. No tool was executed.
+We compared ten systems that accept function definitions with a request. Each received the same source text and tools within each condition. Each used its own interface, including schema conversion, input validation, decoding and parsing. No tool ran.
 
-![CPU evaluation of KMINI 40M, Needle 2 and three sizes of Needle 3.](compact.png)
+**Scope.** KMINI Project ran this evaluation locally on public data used during model development. The BFCL categories are a selection. The Mobile Actions study includes all 961 evaluation rows. We expanded the model list after seeing earlier results. The [overlap checks](../../models/kmini-40m/benchmark/README.md#overlap-and-reuse) cover the original 3,823 scored rows and cannot rule out training exposure. These results have no official leaderboard rank.
 
 ## What changes with the API?
 
@@ -16,142 +16,105 @@ The [catalog demo](catalog_demo.py) sends one request to the same KMINI instance
 
 This is a usage example. The scores below come from public datasets.
 
-## Results
+## BFCL v3
 
-| System | Parameters | BFCL Live calls / 1,311 | BFCL v3 calls / 2,061 | BFCL v3 abstentions / 1,122 | Mobile calls / 640 |
-|---|---:|---:|---:|---:|---:|
-| **KMINI 40M** | 40.00M | 494 (37.7%) | 940 (45.6%) | 831 (74.1%) | 361 (56.4%) |
-| Needle 3 · 6 layers | 33.05M | 107 (8.2%) | 241 (11.7%) | 447 (39.8%) | 196 (30.6%) |
-| Needle 2 | ~45M | 393 (30.0%) | 857 (41.6%) | 633 (56.4%) | 480 (75.0%) |
-| Needle 3 · 7 layers | 50.29M | 139 (10.6%) | 330 (16.0%) | 354 (31.6%) | 241 (37.7%) |
-| Needle 3 · 20 layers | 121.02M | 402 (30.7%) | 882 (42.8%) | 959 (85.5%) | 485 (75.8%) |
+![BFCL Live on CPU. Complete calls, correct abstentions and total correct responses out of 2,193 for KMINI 40M, Needle 2 and the full Needle 3.](../../models/kmini-40m/live-balance.png)
 
-### Where the models differ
+A correct call needs the target function and accepted arguments. A clean response with no proposed call earns a point only when no function applies. Every error counts as a miss. We count each request once within each total. This summary weights the two tasks by the number of examples in this particular mix.
 
-| BFCL Live condition | Requests | KMINI 40M | Needle 3, 121M | Difference in correct answers |
-|---|---:|---:|---:|---:|
-| One function available | 258 | 102 | 100 | +2 |
-| Choose one of several functions | 1,053 | 392 | 302 | +90 |
-| No matching function | 882 | 655 | 777 | −122 |
+The [Live categories](https://gorilla.cs.berkeley.edu/blogs/12_bfcl_v2_live.html) are part of the [broader v3 selection](https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/tree/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda). The 882 Live no-call rows divide into correct abstentions, unwanted proposals and errors. The last three columns refer to the broader selection. Model links open the pinned run records.
 
-The first two rows cover requests requiring one call. In the second row, the supplied catalogs contain 2 to 37 functions. The last row measures correct abstentions. The per-category counts are in [scores.csv](data/scores.csv).
+| System | Live calls | Live abstain | Live unwanted | Live no-call errors | Live total | v3 calls | v3 abstain | v3 total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [KMINI 40M](../../models/kmini-40m/benchmark/data/kmini.json) | 494 | 655 | 154 | 73 | 1149 | 940 | 831 | 1771 |
+| [Needle 2](data/n2.json) | 393 | 472 | 342 | 68 | 865 | 857 | 633 | 1490 |
+| [Needle 3](data/n3-20.json) | 402 | 777 | 74 | 31 | 1179 | 882 | 959 | 1841 |
+| [LFM2.5 230M](../../models/kmini-40m/benchmark/data/lfm230.json) | 633 | 695 | 175 | 12 | 1328 | 1269 | 871 | 2140 |
+| [Granite 4.0](../../models/kmini-40m/benchmark/data/granite.json) | 654 | 557 | 296 | 29 | 1211 | 1216 | 775 | 1991 |
+| [LFM2.5 350M](../../models/kmini-40m/benchmark/data/lfm350.json) | 675 | 674 | 184 | 24 | 1349 | 1310 | 849 | 2159 |
+| [Hammer 2.1](../../models/kmini-40m/benchmark/data/hammer.json) | 644 | 631 | 212 | 39 | 1275 | 1249 | 818 | 2067 |
+| [Qwen2.5 0.5B](../../models/kmini-40m/benchmark/data/qwen25.json) | 509 | 602 | 223 | 57 | 1111 | 1088 | 740 | 1828 |
+| [Qwen3 0.6B](../../models/kmini-40m/benchmark/data/qwen.json) | 640 | 718 | 133 | 31 | 1358 | 1258 | 931 | 2189 |
+| [xLAM-1b-fc-r](../../models/kmini-40m/benchmark/data/xlam.json) | 747 | 566 | 286 | 30 | 1313 | 1408 | 733 | 2141 |
+| Requests | 1,311 | 882 | 882 | 882 | 2,193 | 2,061 | 1,122 | 3,183 |
 
-On BFCL Live calls KMINI and the full Needle 3 both got 280 requests right. KMINI alone got 214 right and Needle 3 alone got 122. Both missed 695. The resulting difference of **92 calls** equals 7.02 percentage points. The requests share tools and templates, so these are descriptive counts.
+[All counts, including errors on call requests](data/bfcl.csv) · [Per-request categories](../../models/kmini-40m/benchmark/data/index.json) · [Local scorer](../../models/kmini-40m/benchmark/scorer.py)
 
-The [distinct-name count](data/names.csv) groups requests by the exact target function identifier. KMINI completed at least one call for **473 of 766** identifiers in the 2,061 BFCL call requests. A name counts once even if it appears in multiple schemas. This statistic does not establish how many APIs were unseen during training.
+### What drives the difference in calls?
 
-### Protocol and limits
+KMINI returned a proposal on 1,105 of the 1,311 Live call requests. The full Needle 3 did so on 800. On the 1,053 requests where the model had to pick one function from several, both systems proposed a call on 585. Their correct counts on these shared cases were 273 and 271. Most of the gap came from how often each system proposed a call.
 
-* **BFCL v3.** We used the same [public snapshot](https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/tree/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda) and [local scorer](../../models/kmini-40m/benchmark/scorer.py) as the release. The 1,311 Live calls are part of the 2,061 calls. The 882 Live negatives are part of the 1,122 no-call cases. The scorer allows the published argument alternatives and applies type and value checks. Execution tasks use argument comparison. These are local results on selected categories, outside the official leaderboard.
-* **Mobile Actions.** We used the [Google evaluation split](https://huggingface.co/datasets/google/mobile-actions/tree/e920309bc2acbc2e99a5e3201cf37df2b9fd9151). We ran 961 inputs and scored all 640 that require one call. Complete calls must match canonical JSON. The other 321 require multiple calls. No system received the developer message containing the date and time.
-* **System boundaries.** KMINI uses its built-in schema checks and selection policy. Needle receives plain tool dictionaries and uses its native constrained decoding and validation. We create a fresh session per request, call `complete` once with a 512-token generation cap, and read the public `function_calls` list. We disable date injection in Needle 3. The cap applies only to the generative systems.
-* **Failures.** A successful empty list counts as abstention, including when Needle 3 withholds a call internally. [Response counts](data/responses.csv) show these cases separately. A failed operation, malformed call, multiple calls or timeout counts as a miss, including on no-call requests. We used one attempt per request and left the outputs unchanged. The Needle 2 adapter runs each request in its own process with a 180-second timeout. The completed run recorded 1 timeout and 0 native process failures.
-* **Scope.** We compare complete systems with different precision, processors and decoding policies. The table measures accuracy. Parameter count alone does not determine speed or storage. The KMINI team used these benchmarks during development. Training overlap is possible. See the [original protocol and overlap checks](../../models/kmini-40m/benchmark/) for details.
+| Systems proposing a call | Requests with multiple functions available | KMINI correct | Needle 3 correct |
+|---|---:|---:|---:|
+| Both | 585 | 273 | 271 |
+| KMINI only | 337 | 119 | 0 |
+| Needle 3 only | 66 | 0 | 31 |
+| Neither | 65 | 0 | 0 |
 
-### Why these model sizes?
+The systems selected these groups through their own behavior. The [paired counts](data/live_proposals.csv) describe this sample. On the 882 requests with no applicable function KMINI proposed 154 unwanted calls and Needle 3 proposed 74. Needle 3 had the higher total across both Live tasks.
 
-[Needle 2](https://huggingface.co/Cactus-Compute/needle2/tree/32e9e3a93b205f786929697446ae669cf0a84579) is a separate model. We use its publisher’s rounded 45M count and the CQ2 engine on Linux x86-64. KMINI uses 39,996,339 fitted values and FP32 weights on Linux x86-64.
+The [scoring protocol](../../models/kmini-40m/benchmark/README.md#what-gets-scored) specifies allowed argument alternatives, string normalization and the 150 execution-category requests scored by comparing arguments. The selected categories omit parallel and multi-turn tasks. On BFCL, “multiple” means choosing one function from several.
 
-[Needle 3](https://huggingface.co/Cactus-Compute/needle3/tree/d6c7d6a2e9655505e0f8e23339356dd1705900eb) supports several depths from one checkpoint. We counted the arrays selected by the publisher’s `rung` function at each depth from 2 through 20, then picked the closest size on either side of KMINI. The 6-layer export has 33,047,733 values and the 7-layer export 50,287,525. Both use the standard W4A8 build on macOS arm64. The jump includes an additional memory table.
+## Google Mobile Actions
 
-We also ran the unmodified 20-layer distribution on the same Mac. Its [config](https://huggingface.co/Cactus-Compute/needle3/blob/d6c7d6a2e9655505e0f8e23339356dd1705900eb/config.json) reports 121,021,910 parameters and mixed 2- and 4-bit quantization. The loader exposes 121,019,861 scalar values before quantization. Both round to 121.02M. The three rows represent **one model family**, with no additional training.
+We ran all 961 [Google Mobile Actions evaluation requests](https://huggingface.co/datasets/google/mobile-actions/tree/e920309bc2acbc2e99a5e3201cf37df2b9fd9151) in two conditions. The first uses the original user message. The second adds the timestamp and weekday from that example's developer message. The common text prefix lets interfaces that accept only a user string receive the same information.
 
-### Checks on formatting and loading
-
-The original schemas include `dict` and `float` in BFCL and uppercase type names in Mobile Actions. As a sensitivity check we lowercased type strings and mapped `dict` to `object`, `tuple` to `array` and `float` to `number`. We left names, descriptions, values, field order and requests unchanged.
-
-Both smaller Needle 3 exports returned identical scored output digests on all 4,144 inputs after the change. For KMINI, 3,816 catalogs produced identical normalized input and 168 were rejected both times. We reran the remaining 160 requests and observed zero output changes. [Control records](data/) contain the original and adapted input digests.
-
-We checked all 1,311 Live call requests a second time with the default 20-layer loader and standardized type names. Every parsed response matched the primary run.
-
-We also checked the explicit `weights=` loading path against the environment-variable path on the first row of each category. The parsed response and suppression flag matched for each of the ten rows at each depth.
-
-## Reproduce the comparison
-
-Use Python 3.12 from this directory. Keep downloaded files and raw model responses outside the checkout. The named virtual environments below separate the model libraries.
-
-### Check the published tables offline
-
-~~~sh
-python3.12 -I -B adapter_test.py
-python3.12 -I -B report.py
-python3.12 -I -B function_names.py
+~~~text
+Now: YYYY-MM-DDTHH:MM:SS Weekday
+User: <original request>
 ~~~
 
-The scripts verify tables against the saved per-request flags. They cannot reconstruct model responses from flags alone. In the outcome files, `ok` has one bit per request. `status` uses `C` for a call, `A` for abstention and `E` for an error. `suppressed` identifies rows where the Needle 3 engine withheld a call.
+The prefix is the only change to the input within each pair. The experiment measures this specific presentation of time. Prefix wording, position and extra tokens can all affect the result. The host clock and the rest of the developer message were omitted. The [input builder](with_time.py) verifies the source files and each weekday.
 
-### Prepare inputs and KMINI
+![Google Mobile Actions accuracy without and with clock context on 640 single, 321 multiple and 961 total requests.](../../models/kmini-40m/mobile-clock.png)
 
-Use the [KMINI CPU bundle](https://github.com/Arkazzae/KMINI/releases/tag/kmini-40m-v0.1.0). Set `MODEL` to the extracted directory, `PY` to the interpreter with its dependencies and `WORK` to a fresh absolute directory. Use the same input file across hosts.
+### All requests, paired by example
 
-~~~sh
-B=../../models/kmini-40m/benchmark
-mkdir -p "$WORK/data"
-python3.12 -I -B "$B/suite.py" --fetch --prepare "$WORK/inputs.json"
-python3.12 -I -B function_names.py --cache "$B/cache"
-"$PY" -I -B catalog_demo.py --model "$MODEL"
-"$PY" -I -B "$B/predict.py" --model "$MODEL" --threads 1 --workers 10 \
-  --input "$WORK/inputs.json" --out "$WORK/kmini.json"
-"$PY" -I -B verify_catalogs.py --model "$MODEL" --input "$WORK/inputs.json" \
-  --predictions "$WORK/kmini.json" --out "$WORK/norm-kmini.json"
-~~~
+Each arrow shows **without clock → with clock**. Values are counts of complete matches. “Gained” and “lost” refer to individual requests that changed correctness on the full split. The final column adds a stricter check on call order for the timed run.
 
-The original KMINI flags are in [the release benchmark](../../models/kmini-40m/benchmark/data/kmini.json). The control verifies the original prediction digests before reusing outputs. A different CPU or runtime may change predictions.
+| System | Single / 640 | Multi / 321 | All / 961 | Gained | Lost | Ordered with clock / 961 |
+|---|---:|---:|---:|---:|---:|---:|
+| KMINI 40M | 361 → 314 | 0 → 0 | 361 → 314 | 16 | 63 | 314 |
+| Needle 2 | 480 → 461 | 178 → 121 | 658 → 582 | 58 | 134 | 577 |
+| Needle 3 | 485 → 476 | 177 → 173 | 662 → 649 | 38 | 51 | 649 |
+| LFM2.5 230M | 425 → 442 | 145 → 151 | 570 → 593 | 113 | 90 | 593 |
+| Granite 4.0 | 414 → 286 | 133 → 68 | 547 → 354 | 37 | 230 | 352 |
+| LFM2.5 350M | 458 → 450 | 181 → 167 | 639 → 617 | 74 | 96 | 617 |
+| Hammer 2.1 | 275 → 221 | 36 → 34 | 311 → 255 | 35 | 91 | 255 |
+| Qwen2.5 0.5B | 441 → 420 | 132 → 135 | 573 → 555 | 58 | 76 | 555 |
+| Qwen3 0.6B | 441 → 484 | 171 → 165 | 612 → 649 | 116 | 79 | 647 |
+| xLAM-1b-fc-r | 401 → 368 | 154 → 172 | 555 → 540 | 74 | 89 | 540 |
 
-### Needle 3 on macOS arm64
+A match requires every function name and argument, exact JSON types and array order inside arguments. We remove null fields from reference arguments. The main metric allows calls in any order and preserves duplicates. Missing or extra calls fail the whole request. Of the 321 multi-call rows, 320 require two calls and one requires three. KMINI can return only one call, which puts its maximum at 640 of 961 on this split.
 
-~~~sh
-python3.12 -m venv "$WORK/n3"
-P="$WORK/n3/bin/python"
-"$P" -m pip install 'cactus-compute[train]==4.4.2' jax==0.12.2 jaxlib==0.12.2 numpy==2.6.0
-"$P" -I -B export_needle.py "$WORK/weights"
-for n in 6 7 20
-do
-  W="$WORK/weights/needle3-$n.cact"
-  "$P" -I -B predict_needle.py --layers "$n" --weights "$W" \
-    --input "$WORK/inputs.json" --out "$WORK/n3-$n.json"
-  "$P" -I -B adapter_test.py --input "$WORK/inputs.json" \
-    --weights "$W" --predictions "$WORK/n3-$n.json"
-  if [ "$n" != 20 ]
-  then
-    "$P" -I -B predict_needle.py --normalize-types --layers "$n" --weights "$W" \
-      --input "$WORK/inputs.json" --out "$WORK/norm-n3-$n.json"
-  fi
-done
-"$P" -I -B live_control.py --input "$WORK/inputs.json" --predictions "$WORK/n3-20.json"
-~~~
+The original 640 single-call results serve as the control. We used the same single-call interface for the prefixed inputs. On multi-call requests we replayed both conditions with a [list-preserving adapter](multi_calls.py) for all nine systems capable of returning multiple calls. KMINI's existing one-call outputs were sufficient to score every request. We used one response per scored example in each condition. The [paired CSV](data/clock/mobile.csv) gives counts, rates, errors and both order checks.
 
-The build script verifies checkpoint and export digests. The extra dependencies allow the official exporter to select layers and quantize them. It does not update the model.
+### Calendar events
 
-### Needle 2 on Linux x86-64
+On 134 single calendar requests, KMINI went from **103 to 60** correct. On the other 506 single calls it went from **258 to 254**. In the timed run, 41 KMINI calls differed from the reference only in the timestamp separator, with a space where the tool requires `T`. Of those, 32 passed without the prefix. All remain failures.
 
-~~~sh
-python3.12 -m venv "$WORK/n2"
-P="$WORK/n2/bin/python"
-"$P" -m pip install 'cactus-needle==2.0.15'
-curl -fL 'https://huggingface.co/Cactus-Compute/needle2/resolve/32e9e3a93b205f786929697446ae669cf0a84579/python/cactus_needle-2.0.4-py3-none-manylinux2014_x86_64.whl' -o "$WORK/n2.whl"
-"$P" -I -B predict_needle2.py --wheel "$WORK/n2.whl" --input "$WORK/inputs.json" \
-  --workers 12 --out "$WORK/n2.json"
-~~~
+The two diagnostic columns describe errors in the timed run. “Now” counts responses whose event timestamp exactly matched the supplied clock when the target timestamp differed. “Space” counts calls whose sole discrepancy was the separator. We added these checks after inspecting the results. They describe the output and do not establish the cause.
 
-### Score and rebuild
+| System | Calendar / 134 | Calendar with clock / 134 | Now | Space | Other / 506 | Other with clock / 506 |
+|---|---:|---:|---:|---:|---:|---:|
+| KMINI 40M | 103 | 60 | 0 | 41 | 258 | 254 |
+| Needle 2 | 112 | 111 | 9 | 0 | 368 | 350 |
+| Needle 3 | 105 | 91 | 20 | 0 | 380 | 385 |
+| LFM2.5 230M | 101 | 56 | 34 | 0 | 324 | 386 |
+| Granite 4.0 | 104 | 46 | 72 | 0 | 310 | 240 |
+| LFM2.5 350M | 82 | 63 | 22 | 0 | 376 | 387 |
+| Hammer 2.1 | 57 | 19 | 2 | 0 | 218 | 202 |
+| Qwen2.5 0.5B | 69 | 60 | 7 | 0 | 372 | 360 |
+| Qwen3 0.6B | 97 | 76 | 17 | 0 | 344 | 408 |
+| xLAM-1b-fc-r | 69 | 82 | 0 | 0 | 332 | 286 |
 
-Copy the prediction files back to the host with the input cache. The default cache is `../../models/kmini-40m/benchmark/cache`.
+[Scoring and audit code](clock_report.py) · [Flags and digests](data/clock/) · [Reproduction steps](REPRODUCE.md#reproduce-the-clock-study)
 
-~~~sh
-for id in n2 n3-6 n3-7 n3-20 norm-n3-6 norm-n3-7 norm-kmini
-do
-  python3.12 -I -B report.py --score "$WORK/$id.json" --out "$WORK/data/$id.json"
-done
-python3.12 -I -B report.py --build "$WORK/data"
-diff -u data/scores.csv "$WORK/data/scores.csv"
-diff -u data/paired.csv "$WORK/data/paired.csv"
-diff -u data/responses.csv "$WORK/data/responses.csv"
-~~~
+## Systems and limits
 
-The [figure code](../figures.js) uses the recorded flags and checks the integer counts against the CSV. To rebuild both model cards’ graphics, run the following from this directory.
+- KMINI used the released FP32 package on Linux x86-64. [Needle 2](https://huggingface.co/Cactus-Compute/needle2/tree/32e9e3a93b205f786929697446ae669cf0a84579) used its CQ2 engine on Linux x86-64 and the publisher’s rounded 45M parameter count. [Needle 3](https://huggingface.co/Cactus-Compute/needle3/tree/d6c7d6a2e9655505e0f8e23339356dd1705900eb) used the standard 20-layer CQ2/CQ4 distribution on macOS arm64. We disabled its automatic date injection.
+- Needle received the original tool dictionaries. Each request used a fresh session with one `complete` call, up to 512 generated tokens. A successful empty list counts as an abstention, including internally withheld calls. An engine error, invalid response or timeout is a miss. Needle 2 used isolated processes with a 180-second timeout.
+- The other seven systems used BF16 greedy decoding on GPU. They kept their [release prompts, budgets and parsers](../../models/kmini-40m/benchmark/README.md#interface-differences). Differences in precision, hardware and software prevent inferences about relative speed or memory from this comparison.
+- [Google Mobile Actions](https://huggingface.co/datasets/google/mobile-actions) is available under CC BY 4.0. We publish per-example outcomes and hashes. The replay scripts obtain the source data from the publishers.
 
-~~~sh
-(cd ../../models/kmini-40m/benchmark/figures && npm ci --ignore-scripts)
-node ../figures.js
-~~~
+[Reproduce the comparison](REPRODUCE.md) · [Technical appendix and original figures](APPENDIX.md) · [Data and training notes](../../models/kmini-40m/DATA.md)

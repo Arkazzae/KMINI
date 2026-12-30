@@ -1,0 +1,13 @@
+category,proposed,requests,kmini_correct,needle3_correct
+live_multiple,both,585,273,271
+live_multiple,KMINI only,337,119,0
+live_multiple,Needle only,66,0,31
+live_multiple,neither,65,0,0
+live_simple,both,126,84,88
+live_simple,KMINI only,57,18,0
+live_simple,Needle only,23,0,12
+live_simple,neither,52,0,0
+live_irrelevance,both,38,0,0
+live_irrelevance,KMINI only,116,0,109
+live_irrelevance,Needle only,36,34,0
+live_irrelevance,neither,692,621,668

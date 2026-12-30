@@ -26,72 +26,67 @@ datasets:
 
 # KMINI 40M
 
-[Download ZIP](https://github.com/Arkazzae/KMINI/releases/download/kmini-40m-v0.1.0/KMINI-40M-v0.1.0.zip) · [Hugging Face](https://huggingface.co/Arkazzae/KMINI-40M) · [GitHub](https://github.com/Arkazzae/KMINI/tree/main/models/kmini-40m) · [Paper](https://github.com/Arkazzae/KMINI/blob/main/models/kmini-40m/paper/KMINI-40M.pdf) · [Reproduce the scores](https://github.com/Arkazzae/KMINI/tree/main/models/kmini-40m/benchmark)
+[Download ZIP](https://github.com/Arkazzae/KMINI/releases/download/kmini-40m-v0.1.0/KMINI-40M-v0.1.0.zip) · [Hugging Face](https://huggingface.co/Arkazzae/KMINI-40M) · [GitHub](https://github.com/Arkazzae/KMINI/tree/main/models/kmini-40m) · [Paper](https://github.com/Arkazzae/KMINI/blob/main/models/kmini-40m/paper/KMINI-40M.pdf) · [Reproduce the scores](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/REPRODUCE.md)
 
-**Turn an English request into a JSON function call on your CPU.** Supply your app’s function definitions with each request. KMINI picks a function and fills in its arguments, or returns `null`. The model runs offline with 160 MB of weights.
+**Give KMINI your app’s functions and an English request.** It proposes one JSON call with arguments or abstains. After setup, inference runs offline on a CPU. The 26 FP32 weight files take 160 MB on disk.
 
-[Run it locally](#run-it) · [Use your own functions](USAGE.md) · [Compare CPU models](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools) · [KMINI collection](https://huggingface.co/collections/Arkazzae/kmini-6b353faa421cdd0b89d0387b)
+You can rename a function or change its arguments at runtime. The example below uses the same weights for two versions of an API. Review each proposal before acting on it.
+
+[Run it locally](#run-it) · [Use your own functions](USAGE.md) · [Compare ten systems](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools) · [KMINI collection](https://huggingface.co/collections/Arkazzae/kmini-6b353faa421cdd0b89d0387b)
 
 ## One request, two APIs
 
-We asked for a fare estimate twice. Between requests, we changed the name and argument structure of one function in the eight-function catalog. The same model produced both calls.
+We asked, “How much would a van from Paddington to Heathrow cost?” With the first catalog, KMINI put the route inside `trip`. With the second, it returned `pickup` and `destination` as top-level arguments. Only one of the eight function definitions changed.
 
 ![How much would a van from Paddington to Heathrow cost? The first catalog gives estimate_fare with trip.origin, trip.destination and vehicle. The second gives get_ride_quote with pickup, destination and vehicle.](catalogs.png)
 
 [Run the example](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/catalog_demo.py) · [Copy the JSON](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/catalog_demo.json)
 
-## Choosing the right function on BFCL Live
+## Function calling on public datasets
 
-KMINI 40M returned **92 more correct calls** than the full [Needle 3](https://huggingface.co/Cactus-Compute/needle3) (121M) on the [BFCL Live](https://gorilla.cs.berkeley.edu/blogs/12_bfcl_v2_live.html) single-call subset. KMINI matched the function and arguments on 494 of 1,311 requests (37.7%), compared with 402 (30.7%) for Needle 3.
+**KMINI Project ran these local evaluations on public data used during development.** The BFCL results cover selected categories and carry no official rank. The Mobile Actions comparison covers every evaluation request. Training overlap is possible.
 
-**90 of those 92 extra matches came from requests with multiple functions to choose from.** On those 1,053 requests, KMINI matched 392 calls and Needle 3 matched 302. With only one function available, the counts were 102 and 100.
+### BFCL Live on CPU
 
-![Complete calls and correct abstentions on CPU, comparing KMINI 40M with Needle 2 and the 6-layer, 7-layer and full versions of Needle 3.](compact.png)
+When a call was required, KMINI returned the right function and arguments **494 times in 1,311 requests**. When no function applied, it correctly abstained **655 times in 882 requests**. The other 227 no-call cases include 154 unwanted calls and 73 errors.
 
-Across the broader BFCL v3 subset, KMINI returned **940 complete calls** covering [473 distinct function names](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/data/names.csv). Against [Needle 2](https://huggingface.co/Cactus-Compute/needle2) (45M), that is **83 more correct calls**. KMINI also made **198 more correct abstentions**. The full Needle 3 led on abstentions, and both Needle 2 and the full Needle 3 led on Mobile Actions.
+![BFCL Live on CPU. KMINI was correct on 1,149 of 2,193 requests, Needle 2 on 865 and the full Needle 3 on 1,179. The chart separates calls and abstentions.](live-balance.png)
 
-We ran the CPU comparison on public inputs with a local scorer. The 33M and 50M rows are the closest exports of the same Needle 3 checkpoint on either side of 40M. These results cover selected tasks and have no official leaderboard rank.
+KMINI proposed a call on 1,105 of the 1,311 requests that required one. Needle 3 proposed a call on 800. KMINI completed more requested calls, while Needle 3 avoided more unwanted calls and had the higher total. Each correct decision counts once. The result depends on the mix of requests.
 
-[Exact counts and code](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools) · [Paired outcomes](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/data/paired.csv) · [Checks and limitations](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools#protocol-and-limits)
+### BFCL v3 across ten systems
 
-## Google Mobile Actions, from 40M to 1.35B
+The [Live categories](https://gorilla.cs.berkeley.edu/blogs/12_bfcl_v2_live.html) are part of the [broader v3 selection](https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/tree/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda). Both totals include calls and abstentions. Errors count as misses.
 
-KMINI matched **361 of 640 calls** (56.4%). Salesforce xLAM-1b-fc-r, the largest model in the comparison, got **401** (62.7%). KMINI finished 6.25 percentage points behind xLAM with **97% fewer parameters**.
+| System | Size | Live calls | Live abstain | Live total | v3 calls | v3 abstain | v3 total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| KMINI 40M | 40M | 37.7% | 74.3% | 52.4% | 45.6% | 74.1% | 55.6% |
+| Needle 2 | ~45M | 30.0% | 53.5% | 39.4% | 41.6% | 56.4% | 46.8% |
+| Needle 3 | 121M | 30.7% | 88.1% | 53.8% | 42.8% | 85.5% | 57.8% |
+| LFM2.5 230M | 230M | 48.3% | 78.8% | 60.6% | 61.6% | 77.6% | 67.2% |
+| Granite 4.0 | 352M | 49.9% | 63.2% | 55.2% | 59.0% | 69.1% | 62.6% |
+| LFM2.5 350M | 354M | 51.5% | 76.4% | 61.5% | 63.6% | 75.7% | 67.8% |
+| Hammer 2.1 | 494M | 49.1% | 71.5% | 58.1% | 60.6% | 72.9% | 64.9% |
+| Qwen2.5 0.5B | 494M | 38.8% | 68.3% | 50.7% | 52.8% | 66.0% | 57.4% |
+| Qwen3 0.6B | 596M | 48.8% | 81.4% | 61.9% | 61.0% | 83.0% | 68.8% |
+| xLAM-1b-fc-r | 1.35B | 57.0% | 64.2% | 59.9% | 68.3% | 65.3% | 67.3% |
+| Requests | | 1,311 | 882 | 2,193 | 2,061 | 1,122 | 3,183 |
 
-![Full-call accuracy against parameter count for nine models on 640 Google Mobile Actions requests. The table below lists every result.](accuracy-by-size.png)
+KMINI, Needle 2 and the full 20-layer Needle 3 ran on CPU. The seven larger models ran in BF16 on GPU. Each system used its own interface and parser. These scores measure accuracy. Parameter count alone cannot predict memory use or latency.
 
-**KMINI matched [115 calls that xLAM missed](benchmark/paired.csv)**. xLAM got 155 right that KMINI missed. Both matched 246 calls and missed 124.
+[Exact BFCL counts and errors](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/data/bfcl.csv) · [Paired decisions](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/data/live_proposals.csv) · [Scoring rules](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools#bfcl-v3)
 
-Against Hammer 2.1 (494M), KMINI matched 86 more Mobile Actions calls (361 vs. 275). Hammer led on the broader BFCL call test (1,249 vs. 940).
+### Google Mobile Actions
 
-## BFCL Live against larger models
+We tested [all 961 evaluation requests](https://huggingface.co/datasets/google/mobile-actions/tree/e920309bc2acbc2e99a5e3201cf37df2b9fd9151) under two conditions. One condition used the original user text. The other added the example’s date, time and weekday at the start of the request. Each score requires the complete set of calls and arguments.
 
-KMINI correctly abstained on **655 of 882 requests** where none of the tools applied. That is 89 more than xLAM. On the 1,311 requests requiring a call, xLAM led with 747 complete matches to KMINI’s 494.
+![Mobile Actions, without and with the supplied clock. The comparison separates 640 single calls, 321 multi-call requests and the full 961 requests across ten systems.](mobile-clock.png)
 
-![BFCL Live comparison of complete calls and correct abstentions. Percentages use different denominators.](bfcl-live.png)
+Across all 961 requests KMINI scored **37.57%** without the clock and **32.67%** with it. It matched **361 of 640** single calls without the clock and **314 of 640** with it. KMINI proposes at most one call, so it scored **0 of 321** on requests for several actions.
 
-### Results for KMINI and eight larger models
+On 41 calendar requests with clock context, the only error was a space where the API requires `T` between date and time. All 41 count as misses.
 
-These nine systems used the same requests, starting tool catalogs and local scoring rules as the CPU comparison. A call needs the right function **and** all its arguments. Parse errors and rejected inputs count as misses, including on no-call tasks. Live is a subset of the BFCL v3 rows. Percentages below use separate denominators.
-
-| Model | Size | Mobile calls | BFCL calls | BFCL abstain | Live calls | Live abstain |
-|---|---:|---:|---:|---:|---:|---:|
-| **KMINI 40M** | **40M** | **56.4%** | **45.6%** | **74.1%** | **37.7%** | **74.3%** |
-| [SmolLM2 xLAM](https://huggingface.co/Chloemp/smollm2-135m-xlam-fullft/tree/050f71474648a88c470640c1b820aff9b8aa6113) | 135M | 0.5% | 18.9% | 0.2% | 9.4% | 0.2% |
-| [LFM2.5 230M](https://huggingface.co/LiquidAI/LFM2.5-230M/tree/40cb2ad3b3044d5a41eee083a6103c8b523afa45) | 230M | 66.4% | 61.6% | 77.6% | 48.3% | 78.8% |
-| [Granite 4.0](https://huggingface.co/ibm-granite/granite-4.0-350m/tree/bd8a1497065c0d6ba1ef19af6b0d2b14bacf71c2) | 352M | 64.7% | 59.0% | 69.1% | 49.9% | 63.2% |
-| [LFM2.5 350M](https://huggingface.co/LiquidAI/LFM2.5-350M/tree/9921cd4d82c0e3986887aa4b376f9446729ef8a3) | 354M | 71.6% | 63.6% | 75.7% | 51.5% | 76.4% |
-| [Hammer 2.1](https://huggingface.co/MadeAgents/Hammer2.1-0.5b/tree/a8e95a3b1d250b96f76080125f37e022ebcfc0da) | 494M | 43.0% | 60.6% | 72.9% | 49.1% | 71.5% |
-| [Qwen2.5](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) | 494M | 68.9% | 52.8% | 66.0% | 38.8% | 68.3% |
-| [Qwen3](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca) | 596M | 68.9% | 61.0% | 83.0% | 48.8% | 81.4% |
-| [xLAM-1b-fc-r](https://huggingface.co/Salesforce/xLAM-1b-fc-r/tree/20e8e2d0d15a9a26b179ec5bba0c51521a4664a4) | 1.35B | 62.7% | 68.3% | 65.3% | 57.0% | 64.2% |
-| Requests | | 640 | 2,061 | 1,122 | 1,311 | 882 |
-
-**How to read the comparison.** [BFCL Live](https://gorilla.cs.berkeley.edu/blogs/12_bfcl_v2_live.html) includes user contributions. The table also covers a broader [BFCL v3 subset](https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/tree/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda) and the single-call portion of [Google Mobile Actions](https://huggingface.co/datasets/google/mobile-actions/tree/e920309bc2acbc2e99a5e3201cf37df2b9fd9151). For execution tasks, the scorer compares arguments without running the function. Mobile Actions excludes 321 multi-call requests. No model received the developer message with the clock. The local BFCL results have no official leaderboard rank.
-
-Each system uses its own input format and parser. KMINI uses FP32 weights on CPU. The eight larger systems in this table use greedy decoding in BF16 on GPU. The SmolLM2 row is a community fine-tune with frequent output-format failures. Parameter counts do not measure speed or memory. We used these datasets during development. Training overlap cannot be ruled out.
-
-[Exact counts](benchmark/scores.csv) · [Paired outcomes](benchmark/paired.csv) · [Model revisions and per-request flags](https://github.com/Arkazzae/KMINI/tree/main/models/kmini-40m/benchmark/data) · [Protocol and limitations](benchmark/README.md)
+[Paired results and calendar errors](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools#google-mobile-actions) · [Counts and ordered matches](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/data/clock/mobile.csv) · [Reproduce the runs](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/REPRODUCE.md) · [Technical appendix](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/APPENDIX.md)
 
 ## Run it
 

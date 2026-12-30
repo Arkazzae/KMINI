@@ -1,4 +1,6 @@
-# Reproducing the KMINI 40M comparison
+# Technical appendix for the original KMINI 40M evaluation
+
+**For current results, see the [ten-system comparison](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools) and the [full Mobile Actions study](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools#google-mobile-actions).** This directory preserves the original 640 single-call results without a clock, the BFCL replay and the high-error community checkpoint. The new comparison reports both clock conditions and includes all 961 Mobile Actions requests.
 
 [Model card](../README.md) · [Scores](scores.csv) · [Paired counts](paired.csv) · [Pinned inputs](datasets.json) · [Per-example flags](data/) · [Chart code](figures/)
 

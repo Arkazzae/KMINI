@@ -105,7 +105,8 @@ function intent() {
   )
 }
 
-function tools() {
+// Original CPU depth experiment, retained in the technical appendix.
+function depthAppendix() {
   const benchmark = '../models/kmini-40m/benchmark/data/'
   const index = JSON.parse(read(benchmark + 'index.json'))
   const names = [
@@ -210,6 +211,6 @@ function demo() {
 
 loadFonts().then(() => {
   intent()
-  tools()
+  depthAppendix()
   demo()
 })

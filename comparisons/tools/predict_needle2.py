@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from predict_needle import parse, suite
+from predict_needle import parse, suite, validate_inputs
 
 REVISION = "32e9e3a93b205f786929697446ae669cf0a84579"
 WHEEL = "13a84e6c73095fd175b11d46a30a984b62123d94421b769c107074aff7f65c2b"
@@ -58,6 +58,7 @@ def main():
     os.umask(0o077)
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--with-time", action="store_true")
     for name in ("wheel", "input", "out"):
         ap.add_argument("--" + name, type=Path, required=True)
     args = ap.parse_args()
@@ -73,10 +74,7 @@ def main():
         NEEDLE_TELEMETRY="0", DO_NOT_TRACK="1", NEEDLE_THREADS="1", NEEDLE2_LIB_PATH=str(lib)
     )
     cases = json.loads(args.input.read_bytes())
-    assert set(cases) == set(suite.MANIFEST)
-    for dataset, rows in cases.items():
-        assert suite.digest(rows) == suite.MANIFEST[dataset]["input_sha256"]
-        assert all(set(r) == {"text", "tools"} for r in rows)
+    validate_inputs(cases, args.with_time)
 
     obj = {
         "metadata": {
@@ -98,6 +96,8 @@ def main():
         },
         "results": {},
     }
+    if args.with_time:
+        obj["metadata"]["clock"] = "dataset timestamp and weekday in user text"
     started = time.monotonic()
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for dataset, rows in cases.items():

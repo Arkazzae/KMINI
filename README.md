@@ -19,7 +19,7 @@ KMINI is a family of small English models for choosing actions and extracting va
 
 ### KMINI 40M on CPU
 
-Supply your app’s function definitions with each request. When the API changes, pass the new schema to the same model. [See one request with two different APIs](comparisons/tools/#what-changes-with-the-api).
+Turn an English request into a proposed JSON call using your app’s current function definitions. KMINI runs offline after installation.
 
 Download and extract the [complete ZIP](https://github.com/Arkazzae/KMINI/releases/download/kmini-40m-v0.1.0/KMINI-40M-v0.1.0.zip). In the extracted directory, run the commands below. The console only displays a proposed call.
 
@@ -39,11 +39,15 @@ python3.12 -m venv .venv
 }
 ~~~
 
-On **1,311 BFCL Live requests requiring one call**, KMINI matched the function and arguments 494 times. The full 121M Needle 3 matched 402. Of the 92 extra matches, **90 came from requests with multiple functions to choose from**. Needle 3 led on correct abstentions and Google Mobile Actions. [Check the local scoring method, exact counts and model revisions](comparisons/tools/).
+**Change the API, keep the same weights.** KMINI uses 160 MB of FP32 weights on disk. It can fill a nested `trip` object for one catalog and separate `pickup` and `destination` fields for another. [Try both schemas](comparisons/tools/#what-changes-with-the-api).
 
-[![KMINI 40M and Needle on BFCL v3 and Google Mobile Actions, measured on CPU.](comparisons/tools/compact.png)](comparisons/tools/)
+On our selected BFCL Live requests, KMINI completed 494 of 1,311 calls and correctly abstained on 655 of 882 no-call requests. Together that is **1,149 correct decisions out of 2,193**. Errors count as misses.
 
-[Model card](models/kmini-40m/) · [Use your own tools](models/kmini-40m/USAGE.md) · [Larger models](models/kmini-40m/benchmark/)
+[![BFCL Live on CPU. KMINI 40M, Needle 2 and the full Needle 3. Complete calls, correct abstentions and totals.](models/kmini-40m/live-balance.png)](comparisons/tools/#bfcl-v3)
+
+**One action at a time.** On Google Mobile Actions, KMINI matched 361 of 640 single calls without the supplied clock and 314 with it. All 321 multi-call requests count as misses for KMINI. The full scores are 37.57% and 32.67%. We ran these local comparisons on public datasets used during development.
+
+[Compare ten systems](comparisons/tools/) · [All 961 Mobile Actions requests](comparisons/tools/#google-mobile-actions) · [Model card](models/kmini-40m/) · [Use your own tools](models/kmini-40m/USAGE.md)
 
 ### KMINI 2.4M on ESP8266 or CPU
 
@@ -68,7 +72,7 @@ Each evaluation measures a different task. The menu selector chooses an action. 
 
 ## Papers
 
-[KMINI 40M. When Does Revising a Function Call Help?](models/kmini-40m/paper/KMINI-40M.pdf) studies when a learned filter or a second reading fixes a call and when it breaks one. The [LaTeX source and supporting counts](models/kmini-40m/paper/) cover the research experiments. The [release evaluation](models/kmini-40m/benchmark/) separately measures the public CPU package.
+[KMINI 40M. When Does Revising a Function Call Help?](models/kmini-40m/paper/KMINI-40M.pdf) studies when a learned filter or a second reading fixes a call and when it breaks one. The [LaTeX source and supporting counts](models/kmini-40m/paper/) cover the research experiments. The [release evaluation](comparisons/tools/) separately measures the public CPU package.
 
 [KMINI 2.4M: Selecting Actions and Abstaining on an ESP8266](paper/KMINI.pdf) describes the released selector, its training and quantization, and the trade-off between missed actions and false acceptance. The model scores 87.53% on 16,218 held-out menu presentations in desktop C. On an ESP8266EX it uses a 32,688-byte working buffer and averages 1.04 seconds per request for two to six labels. The [paper sources and counts](paper/) reproduce the sealed decision rates.
 
