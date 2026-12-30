@@ -4,7 +4,7 @@
 
 We compared ten systems that accept function definitions with a request. Each received the same source text and tools within each condition. Each used its own interface, including schema conversion, input validation, decoding and parsing. No tool ran.
 
-**Scope.** KMINI Project ran this evaluation locally on public data used during model development. The BFCL categories are a selection. The Mobile Actions study includes all 961 evaluation rows. We expanded the model list after seeing earlier results. The [overlap checks](../../models/kmini-40m/benchmark/README.md#overlap-and-reuse) cover the original 3,823 scored rows and cannot rule out training exposure. These results have no official leaderboard rank.
+**Scope.** KMINI Project ran this evaluation locally on public data used during model development. The BFCL categories are a selection. The main Mobile Actions comparison covers the 640 requests requiring one call. The [appendix](APPENDIX.md#google-mobile-actions) reports all 961. We expanded the model list after seeing earlier results. The [overlap checks](../../models/kmini-40m/benchmark/README.md#overlap-and-reuse) cover the original 3,823 scored rows and cannot rule out training exposure. These results have no official leaderboard rank.
 
 ## What changes with the API?
 
@@ -57,7 +57,7 @@ The [scoring protocol](../../models/kmini-40m/benchmark/README.md#what-gets-scor
 
 ## Google Mobile Actions
 
-We ran all 961 [Google Mobile Actions evaluation requests](https://huggingface.co/datasets/google/mobile-actions/tree/e920309bc2acbc2e99a5e3201cf37df2b9fd9151) in two conditions. The first uses the original user message. The second adds the timestamp and weekday from that example's developer message. The common text prefix lets interfaces that accept only a user string receive the same information.
+We compare all 640 single-call requests from the [Google Mobile Actions evaluation set](https://huggingface.co/datasets/google/mobile-actions/tree/e920309bc2acbc2e99a5e3201cf37df2b9fd9151) in two conditions. The first uses the original user message. The second adds the timestamp and weekday from that example's developer message. The common text prefix lets interfaces that accept only a user string receive the same information.
 
 ~~~text
 Now: YYYY-MM-DDTHH:MM:SS Weekday
@@ -66,28 +66,26 @@ User: <original request>
 
 The prefix is the only change to the input within each pair. The experiment measures this specific presentation of time. Prefix wording, position and extra tokens can all affect the result. The host clock and the rest of the developer message were omitted. The [input builder](with_time.py) verifies the source files and each weekday.
 
-![Google Mobile Actions accuracy without and with clock context on 640 single, 321 multiple and 961 total requests.](../../models/kmini-40m/mobile-clock.png)
+![Ten models on 640 Google Mobile Actions requests requiring one call. KMINI matched 361 without the clock and 314 with the clock.](../../models/kmini-40m/mobile-single.png)
 
-### All requests, paired by example
+A match requires the correct function and all arguments. The scorer removes null reference fields, then compares canonical JSON, including value types and array order. An extra call, an abstention or an error counts as a miss. See the [appendix for the 321 multi-call requests and all 961 results](APPENDIX.md#google-mobile-actions).
 
-Each arrow shows **without clock → with clock**. Values are counts of complete matches. “Gained” and “lost” refer to individual requests that changed correctness on the full split. The final column adds a stricter check on call order for the timed run.
+### Single calls, paired by example
 
-| System | Single / 640 | Multi / 321 | All / 961 | Gained | Lost | Ordered with clock / 961 |
-|---|---:|---:|---:|---:|---:|---:|
-| KMINI 40M | 361 → 314 | 0 → 0 | 361 → 314 | 16 | 63 | 314 |
-| Needle 2 | 480 → 461 | 178 → 121 | 658 → 582 | 58 | 134 | 577 |
-| Needle 3 | 485 → 476 | 177 → 173 | 662 → 649 | 38 | 51 | 649 |
-| LFM2.5 230M | 425 → 442 | 145 → 151 | 570 → 593 | 113 | 90 | 593 |
-| Granite 4.0 | 414 → 286 | 133 → 68 | 547 → 354 | 37 | 230 | 352 |
-| LFM2.5 350M | 458 → 450 | 181 → 167 | 639 → 617 | 74 | 96 | 617 |
-| Hammer 2.1 | 275 → 221 | 36 → 34 | 311 → 255 | 35 | 91 | 255 |
-| Qwen2.5 0.5B | 441 → 420 | 132 → 135 | 573 → 555 | 58 | 76 | 555 |
-| Qwen3 0.6B | 441 → 484 | 171 → 165 | 612 → 649 | 116 | 79 | 647 |
-| xLAM-1b-fc-r | 401 → 368 | 154 → 172 | 555 → 540 | 74 | 89 | 540 |
+Both columns use the same 640 requests. “Gained” counts requests that became correct with the clock. “Lost” counts those that went from correct to incorrect.
 
-A match requires every function name and argument, exact JSON types and array order inside arguments. We remove null fields from reference arguments. The main metric allows calls in any order and preserves duplicates. Missing or extra calls fail the whole request. Of the 321 multi-call rows, 320 require two calls and one requires three. KMINI can return only one call, which puts its maximum at 640 of 961 on this split.
-
-The original 640 single-call results serve as the control. We used the same single-call interface for the prefixed inputs. On multi-call requests we replayed both conditions with a [list-preserving adapter](multi_calls.py) for all nine systems capable of returning multiple calls. KMINI's existing one-call outputs were sufficient to score every request. We used one response per scored example in each condition. The [paired CSV](data/clock/mobile.csv) gives counts, rates, errors and both order checks.
+| System | Without clock / 640 | With clock / 640 | Gained | Lost |
+|---|---:|---:|---:|---:|
+| KMINI 40M | 361 | 314 | 16 | 63 |
+| Needle 2 | 480 | 461 | 43 | 62 |
+| Needle 3 | 485 | 476 | 22 | 31 |
+| LFM2.5 230M | 425 | 442 | 84 | 67 |
+| Granite 4.0 | 414 | 286 | 28 | 156 |
+| LFM2.5 350M | 458 | 450 | 47 | 55 |
+| Hammer 2.1 | 275 | 221 | 21 | 75 |
+| Qwen2.5 0.5B | 441 | 420 | 30 | 51 |
+| Qwen3 0.6B | 441 | 484 | 87 | 44 |
+| xLAM-1b-fc-r | 401 | 368 | 33 | 66 |
 
 ### Calendar events
 

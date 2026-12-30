@@ -93,7 +93,87 @@ function live() {
   raster(path.join(out, 'live-balance'), w, h, a, 2340)
 }
 
-function mobile() {
+// Use the complete set of 640 single-call rows for both conditions.
+function singleCalls() {
+  const cases = csv('clock/mobile.csv').filter((row) => row.split === 'single')
+  assert.deepEqual(
+    cases.map((row) => row.id),
+    systems.map((row) => row.id),
+  )
+  const n = 640
+  const w = 1560
+  const h = 1180
+  const columns = [
+    { x: 510, label: 'Without clock', field: 'without' },
+    { x: 1030, label: 'With clock', field: 'with_clock' },
+  ]
+  let a = rect(0, 0, w, h, '#101114') + mark(62, 51, 43, amber)
+  a += text(130, 92, 'Google Mobile Actions', 52, 700, white, -1.7)
+  a += mono(1497, 82, 'KMINI    /    LOCAL EVALUATION', 21, muted, 'end', 500, 0.5)
+  a += text(
+    61,
+    155,
+    '640 single-call requests. A match requires the correct function and every argument.',
+    27,
+    400,
+    grey,
+    -0.4,
+  )
+  a += mono(63, 241, 'MODEL', 22, muted) + mono(440, 241, 'SIZE', 22, muted, 'end')
+  columns.forEach(({ x, label }) => {
+    a += text(x, 242, label, 30, 600, white, -0.6)
+    a += mono(x + 465, 241, 'CORRECT', 20, muted, 'end')
+  })
+  cases.forEach((row, i) => {
+    assert.equal(Number(row.requests), n)
+    assert.equal(row.model, systems[i].model)
+    const y = 273 + i * 78
+    const color = i ? white : amber
+    const size =
+      row.id === 'n2'
+        ? '~45M'
+        : row.id === 'xlam'
+          ? '1.35B'
+          : Math.round(Number(systems[i].fitted_values) / 1e6) + 'M'
+    if (i === 0) a += rect(40, y, 1480, 78, '#2a231c', 5)
+    a += line(60, y, 1499, y, i === 3 ? '#74777d' : '#383a3f', i === 3 ? 2.5 : 1.2)
+    a += text(63, y + 50, row.model, 30, 600, color, -0.8)
+    a += mono(440, y + 48, size, 25, grey, 'end')
+    columns.forEach(({ x, field }) => {
+      const value = Number(row[field])
+      assert(Number.isInteger(value) && value >= 0 && value <= n)
+      const ratio = value / n
+      const pct = (100 * ratio).toFixed(1) + '%'
+      a += mono(x + 100, y + 50, pct, 31, color, 'end', 600, -0.75)
+      a += rect(x + 125, y + 33, 248, 13, '#37393e', 3)
+      a += rect(x + 125, y + 33, 248 * ratio, 13, i ? '#c9cdd5' : amber, 3)
+      a += mono(x + 465, y + 49, String(value), 27, i ? grey : amber, 'end')
+    })
+  })
+  a += line(60, 1053, 1499, 1053, '#383a3f', 1.5)
+  a += text(
+    62,
+    1104,
+    'The clock adds the date, time and weekday from each example. Both runs use the same 640 requests.',
+    25,
+    400,
+    grey,
+    -0.3,
+  )
+  a += text(
+    62,
+    1143,
+    'The first three systems ran on CPU and the others on GPU. The appendix covers all 961 requests.',
+    25,
+    400,
+    grey,
+    -0.3,
+  )
+  raster(path.join(out, 'mobile-single'), w, h, a, 2340)
+}
+
+// Keep the full evaluation in the technical appendix.
+function mobileAppendix() {
   const records = csv('clock/mobile.csv')
   const lookup = (id, split) => records.find((r) => r.id === id && r.split === split)
   const heads = [
@@ -190,5 +270,8 @@ function mobile() {
 
 loadFonts().then(() => {
   live()
-  if (!process.argv.includes('--live-only')) mobile()
+  if (!process.argv.includes('--live-only')) {
+    singleCalls()
+    mobileAppendix()
+  }
 })

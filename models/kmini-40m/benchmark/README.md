@@ -1,6 +1,16 @@
 # Technical appendix for the original KMINI 40M evaluation
 
-**For current results, see the [ten-system comparison](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools) and the [full Mobile Actions study](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools#google-mobile-actions).** This directory preserves the original 640 single-call results without a clock, the BFCL replay and the high-error community checkpoint. The new comparison reports both clock conditions and includes all 961 Mobile Actions requests.
+The [ten-system comparison](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools) covers BFCL and the 640 single-call requests in Google Mobile Actions. This directory also preserves the original single-call runs without a clock.
+
+## Google Mobile Actions appendix
+
+Of the 961 evaluation requests, 320 need two calls and one needs three. KMINI returns at most one call, so it completed **0 of 321** multi-call requests. Across the full split it matched **361 of 961 (37.57%)** without the clock and **314 of 961 (32.67%)** with it. The clock adds the date, time and weekday supplied by each example.
+
+![Ten systems on 640 single-call requests, 321 multi-call requests and all 961 requests, with and without the supplied clock.](../mobile-clock.png)
+
+[Full table, scoring rules and order checks](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/APPENDIX.md#google-mobile-actions) · [Reproduction steps](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/REPRODUCE.md#reproduce-the-clock-study)
+
+## Original evaluation
 
 [Model card](../README.md) · [Scores](scores.csv) · [Paired counts](paired.csv) · [Pinned inputs](datasets.json) · [Per-example flags](data/) · [Chart code](figures/)
 

@@ -45,9 +45,9 @@ On our selected BFCL Live requests, KMINI completed 494 of 1,311 calls and corre
 
 [![BFCL Live on CPU. KMINI 40M, Needle 2 and the full Needle 3. Complete calls, correct abstentions and totals.](models/kmini-40m/live-balance.png)](comparisons/tools/#bfcl-v3)
 
-**One action at a time.** On Google Mobile Actions, KMINI matched 361 of 640 single calls without the supplied clock and 314 with it. All 321 multi-call requests count as misses for KMINI. The full scores are 37.57% and 32.67%. We ran these local comparisons on public datasets used during development.
+**One action at a time.** On Google Mobile Actions, KMINI matched **361 of 640 single calls (56.4%)** using the original request and **314 (49.1%)** with the supplied date and time. We ran these local comparisons on public datasets used during development.
 
-[Compare ten systems](comparisons/tools/) · [All 961 Mobile Actions requests](comparisons/tools/#google-mobile-actions) · [Model card](models/kmini-40m/) · [Use your own tools](models/kmini-40m/USAGE.md)
+[Compare ten systems](comparisons/tools/) · [Appendix with all 961 requests](comparisons/tools/APPENDIX.md#google-mobile-actions) · [Model card](models/kmini-40m/) · [Use your own tools](models/kmini-40m/USAGE.md)
 
 ### KMINI 2.4M on ESP8266 or CPU
 

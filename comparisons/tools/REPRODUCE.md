@@ -166,7 +166,7 @@ Run the following from this directory after auditing the CSVs.
 node ../results.js
 ~~~
 
-The [figure source](../results.js) reads integer counts from the two main tables. The [older plotting script](../figures.js) rebuilds the catalog demo, HINT3 and the CPU depth appendix.
+The [figure source](../results.js) reads the recorded counts. The main Mobile Actions chart uses only the ten `single` rows in [mobile.csv](data/clock/mobile.csv). The [appendix chart](APPENDIX.md#google-mobile-actions) also uses the `multi` and `all` rows. The [older plotting script](../figures.js) rebuilds the catalog demo, HINT3 and the CPU depth appendix.
 
 ## Calendar diagnostic
 

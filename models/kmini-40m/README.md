@@ -44,7 +44,7 @@ We asked, “How much would a van from Paddington to Heathrow cost?” With the 
 
 ## Function calling on public datasets
 
-**KMINI Project ran these local evaluations on public data used during development.** The BFCL results cover selected categories and carry no official rank. The Mobile Actions comparison covers every evaluation request. Training overlap is possible.
+**KMINI Project ran these local evaluations on public data used during development.** The BFCL results cover selected categories and carry no official rank. The main Mobile Actions chart covers the single-call task. Training overlap is possible.
 
 ### BFCL Live on CPU
 
@@ -78,15 +78,13 @@ KMINI, Needle 2 and the full 20-layer Needle 3 ran on CPU. The seven larger mode
 
 ### Google Mobile Actions
 
-We tested [all 961 evaluation requests](https://huggingface.co/datasets/google/mobile-actions/tree/e920309bc2acbc2e99a5e3201cf37df2b9fd9151) under two conditions. One condition used the original user text. The other added the example’s date, time and weekday at the start of the request. Each score requires the complete set of calls and arguments.
+KMINI proposes one call at a time. We measured all **640 single-call requests** in the [Google Mobile Actions evaluation set](https://huggingface.co/datasets/google/mobile-actions/tree/e920309bc2acbc2e99a5e3201cf37df2b9fd9151). A match requires the right function and every argument.
 
-![Mobile Actions, without and with the supplied clock. The comparison separates 640 single calls, 321 multi-call requests and the full 961 requests across ten systems.](mobile-clock.png)
+![Ten models on 640 Google Mobile Actions requests requiring one call. KMINI matched 361 without the clock and 314 with the clock.](mobile-single.png)
 
-Across all 961 requests KMINI scored **37.57%** without the clock and **32.67%** with it. It matched **361 of 640** single calls without the clock and **314 of 640** with it. KMINI proposes at most one call, so it scored **0 of 321** on requests for several actions.
+KMINI matched **361 of 640 (56.4%)** using the original request and **314 of 640 (49.1%)** when we prefixed it with the example’s date, time and weekday. On 41 calendar requests with clock context, the only error was a space where the API requires `T` between date and time. All 41 count as misses.
 
-On 41 calendar requests with clock context, the only error was a space where the API requires `T` between date and time. All 41 count as misses.
-
-[Paired results and calendar errors](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools#google-mobile-actions) · [Counts and ordered matches](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/data/clock/mobile.csv) · [Reproduce the runs](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/REPRODUCE.md) · [Technical appendix](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/APPENDIX.md)
+[Multi-call results and all 961 requests](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/APPENDIX.md#google-mobile-actions) · [Paired counts and calendar errors](https://github.com/Arkazzae/KMINI/tree/main/comparisons/tools#google-mobile-actions) · [Reproduce the runs](https://github.com/Arkazzae/KMINI/blob/main/comparisons/tools/REPRODUCE.md)
 
 ## Run it
 
